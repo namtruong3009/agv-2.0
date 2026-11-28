@@ -16,6 +16,7 @@ class WheelOdometryNode(Node):
         self.declare_parameter('odom_vx_std', 0.03)
         self.declare_parameter('odom_vy_std', 0.01)
         self.declare_parameter('odom_wz_std', 0.05)
+        self.declare_parameter('publish_rate', 50.0)
         self.add_on_set_parameters_callback(
             self.validate_parameters
         )
@@ -44,12 +45,20 @@ class WheelOdometryNode(Node):
         self.yaw = 0.0
         self.last = None
 
+        self.publish_rate = float(
+            self.get_parameter('publish_rate').value
+        )
+        if not math.isfinite(self.publish_rate) or self.publish_rate <= 0:
+            raise ValueError('Invalid publish_rate')
+        self.publish_period = 1.0 / self.publish_rate
+        self.last_publish_time = None
+        self.accum_distance = 0.0
+        self.accum_yaw = 0.0
         self.pub = self.create_publisher(
             Odometry,
             self.get_parameter('output_topic').value,
             10
         )
-
         self.sub = self.create_subscription(
             JointState,
             self.get_parameter('input_topic').value,
@@ -78,46 +87,67 @@ class WheelOdometryNode(Node):
 
         if not math.isfinite(left) or not math.isfinite(right):
             return
-
+        
         t = self.stamp_to_sec(msg.header.stamp)
-
-        v = 0.0
-        w = 0.0
-
+        # Khởi tạo hoặc reset khi thời gian mô phỏng quay về trước
         if self.last is None or t < self.last[2]:
             self.x = 0.0
             self.y = 0.0
             self.yaw = 0.0
-            self.last = (left, right, t)
-        else:
-            dt = t - self.last[2]
-
-            if dt <= 0.0:
-                return
-
-            # Quãng đường mỗi bánh
-            dl = (left - self.last[0]) * self.radius
-            dr = (right - self.last[1]) * self.radius
-
-            # Động học robot vi sai
-            ds = (dr + dl) / 2.0
-            dyaw = (dr - dl) / self.separation
-
-            # Tích phân pose theo góc giữa bước
-            self.x += ds * math.cos(
-                self.yaw + dyaw / 2.0)
-            self.y += ds * math.sin(
-                self.yaw + dyaw / 2.0)
-
-            self.yaw = math.atan2(
-                math.sin(self.yaw + dyaw),
-                math.cos(self.yaw + dyaw)
-            )
-
-            v = ds / dt
-            w = dyaw / dt
 
             self.last = (left, right, t)
+            self.last_publish_time = t
+
+            self.accum_distance = 0.0
+            self.accum_yaw = 0.0
+            return
+
+        dt = t - self.last[2]
+
+        if dt <= 0.0:
+            return
+
+        # Quãng đường hai bánh từ vị trí encoder
+        dl = (left - self.last[0]) * self.radius
+        dr = (right - self.last[1]) * self.radius
+
+        ds = (dr + dl) / 2.0
+        dyaw = (dr - dl) / self.separation
+
+        # Giữ nguyên tích phân pose ở từng mẫu encoder
+        self.x += ds * math.cos(
+            self.yaw + dyaw / 2.0
+        )
+
+        self.y += ds * math.sin(
+            self.yaw + dyaw / 2.0
+        )
+
+        self.yaw = math.atan2(
+            math.sin(self.yaw + dyaw),
+            math.cos(self.yaw + dyaw)
+        )
+
+        self.last = (left, right, t)
+
+        # Tích lũy toàn bộ chuyển động
+        self.accum_distance += ds
+        self.accum_yaw += dyaw
+
+        # Chỉ xuất Odometry theo tần số mong muốn
+        publish_dt = t - self.last_publish_time
+
+        if publish_dt < self.publish_period:
+            return
+
+        # Vận tốc trung bình trên khoảng publish
+        v = self.accum_distance / publish_dt
+        w = self.accum_yaw / publish_dt
+
+        # Reset bộ tích lũy sau khi tính vận tốc
+        self.accum_distance = 0.0
+        self.accum_yaw = 0.0
+        self.last_publish_time = t
 
         out = Odometry()
         out.header = msg.header

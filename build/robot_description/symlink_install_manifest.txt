@@ -29,6 +29,8 @@
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/ekf.yaml
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/nav2_params.yaml
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/slam.yaml
+/home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/slam_localization.yaml
+/home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/slam_localization.yaml.save
 /home/namtruong/xetuhanh/install/robot_description/lib/robot_description/keyboard_direct.py
 /home/namtruong/xetuhanh/install/robot_description/lib/robot_description/web_dashboard.py
 /home/namtruong/xetuhanh/install/robot_description/share/ament_index/resource_index/package_run_dependencies/robot_description

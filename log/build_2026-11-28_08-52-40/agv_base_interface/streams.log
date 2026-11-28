@@ -1,0 +1,22 @@
+[1.591s] Invoking command in '/home/namtruong/xetuhanh/src/agv_base_interface': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_base_interface/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/agv_base_interface build --build-base /home/namtruong/xetuhanh/build/agv_base_interface/build install --record /home/namtruong/xetuhanh/build/agv_base_interface/install.log --install-scripts $base/lib/agv_base_interface --single-version-externally-managed install_data
+[1.945s] running egg_info
+[1.971s] writing ../../build/agv_base_interface/agv_base_interface.egg-info/PKG-INFO
+[1.972s] writing dependency_links to ../../build/agv_base_interface/agv_base_interface.egg-info/dependency_links.txt
+[1.972s] writing entry points to ../../build/agv_base_interface/agv_base_interface.egg-info/entry_points.txt
+[1.972s] writing requirements to ../../build/agv_base_interface/agv_base_interface.egg-info/requires.txt
+[1.973s] writing top-level names to ../../build/agv_base_interface/agv_base_interface.egg-info/top_level.txt
+[2.019s] reading manifest file '../../build/agv_base_interface/agv_base_interface.egg-info/SOURCES.txt'
+[2.020s] writing manifest file '../../build/agv_base_interface/agv_base_interface.egg-info/SOURCES.txt'
+[2.021s] running build
+[2.021s] running build_py
+[2.021s] running install
+[2.029s] running install_lib
+[2.057s] running install_data
+[2.058s] running install_egg_info
+[2.083s] removing '/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages/agv_base_interface-0.0.0-py3.12.egg-info' (and everything under it)
+[2.083s] Copying ../../build/agv_base_interface/agv_base_interface.egg-info to /home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages/agv_base_interface-0.0.0-py3.12.egg-info
+[2.085s] running install_scripts
+[2.231s] Installing encoder_sim_node script to /home/namtruong/xetuhanh/install/agv_base_interface/lib/agv_base_interface
+[2.231s] Installing wheel_odometry_node script to /home/namtruong/xetuhanh/install/agv_base_interface/lib/agv_base_interface
+[2.233s] writing list of installed files to '/home/namtruong/xetuhanh/build/agv_base_interface/install.log'
+[2.292s] Invoked command in '/home/namtruong/xetuhanh/src/agv_base_interface' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_base_interface/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/agv_base_interface build --build-base /home/namtruong/xetuhanh/build/agv_base_interface/build install --record /home/namtruong/xetuhanh/build/agv_base_interface/install.log --install-scripts $base/lib/agv_base_interface --single-version-externally-managed install_data
