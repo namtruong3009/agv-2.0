@@ -26,7 +26,6 @@
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/meshes/wheels/left_tire.stl
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/meshes/wheels/right_tire.stl
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/rviz/model.rviz
-/home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/ekf.yaml
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/nav2_params.yaml
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/slam.yaml
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/config/slam_localization.yaml

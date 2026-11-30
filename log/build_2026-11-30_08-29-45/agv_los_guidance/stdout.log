@@ -1,0 +1,22 @@
+running develop
+running egg_info
+creating agv_los_guidance.egg-info
+writing agv_los_guidance.egg-info/PKG-INFO
+writing dependency_links to agv_los_guidance.egg-info/dependency_links.txt
+writing entry points to agv_los_guidance.egg-info/entry_points.txt
+writing requirements to agv_los_guidance.egg-info/requires.txt
+writing top-level names to agv_los_guidance.egg-info/top_level.txt
+writing manifest file 'agv_los_guidance.egg-info/SOURCES.txt'
+reading manifest file 'agv_los_guidance.egg-info/SOURCES.txt'
+writing manifest file 'agv_los_guidance.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv-los-guidance.egg-link (link to .)
+Installing los_node script to /home/namtruong/xetuhanh/install/agv_los_guidance/lib/agv_los_guidance
+
+Installed /home/namtruong/xetuhanh/build/agv_los_guidance
+running symlink_data
+creating /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index
+creating /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index/resource_index
+creating /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index/resource_index/packages
+symbolically linking /home/namtruong/xetuhanh/build/agv_los_guidance/resource/agv_los_guidance -> /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index/resource_index/packages
+symbolically linking /home/namtruong/xetuhanh/build/agv_los_guidance/package.xml -> /home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance

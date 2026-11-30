@@ -3,7 +3,7 @@ import math
 import json
 import time
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import rclpy
 from rclpy.node import Node
@@ -25,7 +25,7 @@ HTML_PAGE = """<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>ROS 2 Control & EKF Localization Dashboard</title>
+  <title>ROS 2 Control, EKF & SLAM Dashboard</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #11111b; color: #cdd6f4; font-family: 'Segoe UI', sans-serif; padding: 12px; }
@@ -229,10 +229,67 @@ HTML_PAGE = """<!DOCTYPE html>
 
   <!-- ================= TAB 3: SLAM & A* ================= -->
   <div id="tab_slam" class="tab-panel">
-    <div class="card" style="height: 520px;">
-      <h3><span>Bản đồ Quỹ đạo 2D (X - Y): Raw Odom vs EKF vs SLAM vs Đường quy hoạch A* (/plan)</span></h3>
-      <div class="legend" id="leg_traj"></div>
-      <canvas id="c_traj"></canvas>
+    <div class="control-bar">
+      <strong style="color:#f9e2af;">Cấu hình Topic SLAM & Quy hoạch A*:</strong>
+      <label>Topic Odom:</label>
+      <select id="slamOdomTopic" onchange="updateSlamLabels()"></select>
+
+      <label>Topic EKF:</label>
+      <select id="slamEkfTopic" onchange="updateSlamLabels()"></select>
+
+      <label>Topic Vị trí SLAM:</label>
+      <select id="slamPoseTopic" onchange="updateSlamLabels()"></select>
+
+      <label>Topic Đường A* (Path):</label>
+      <select id="slamPathTopic" onchange="updateSlamLabels()"></select>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi" style="border-color:#a6e3a1;">
+        <div class="kpi-title">TỌA ĐỘ SLAM HIỆN TẠI (X, Y, Yaw)</div>
+        <div id="kpi_slam_pose">X: 0.00 | Y: 0.00 | Yaw: 0.0°</div>
+      </div>
+      <div class="kpi" style="border-color:#f9e2af;">
+        <div class="kpi-title">THÔNG SỐ ĐƯỜNG QUY HOẠCH A*</div>
+        <div id="kpi_slam_path">Số điểm: 0 | Chiều dài: 0.00 m</div>
+      </div>
+      <div class="kpi" style="border-color:#89b4fa;">
+        <div class="kpi-title">KHOẢNG CÁCH TỚI ĐÍCH & SAI SỐ BÁM</div>
+        <div id="kpi_slam_goal">Cách đích: 0.00 m | Lệch đường: 0.000 m</div>
+      </div>
+      <div class="kpi" style="border-color:#f38ba8;">
+        <div class="kpi-title">ĐỘ LỆCH ĐỊNH VỊ (|SLAM - EKF| / |SLAM - Odom|)</div>
+        <div id="kpi_slam_diff">0.000 m / 0.000 m</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card" style="height: 430px;">
+        <h3>
+          <span>1. Quỹ đạo 2D (X - Y) & Đường quy hoạch A*</span>
+          <span class="sub-tag">Click tên chú thích để Ẩn/Hiện</span>
+        </h3>
+        <div class="legend" id="leg_traj"></div>
+        <canvas id="c_traj"></canvas>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card" style="height: 209px;">
+          <h3>
+            <span>2. Sai số bám quỹ đạo A* (Cross-Track Error) & Khoảng cách đích (m)</span>
+          </h3>
+          <div class="legend" id="leg_slam_cte"></div>
+          <canvas id="c_slam_cte"></canvas>
+        </div>
+
+        <div class="card" style="height: 209px;">
+          <h3>
+            <span>3. So sánh Góc hướng Yaw (Độ): SLAM vs EKF vs Odom</span>
+          </h3>
+          <div class="legend" id="leg_slam_yaw"></div>
+          <canvas id="c_slam_yaw"></canvas>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -268,7 +325,6 @@ HTML_PAGE = """<!DOCTYPE html>
   let timeHistory = [];
   let logCSV = [];
 
-  // Dữ liệu Tab 1: PID
   let pidVSeries = [
     { label: 'Vận tốc đặt (v_ref)', color: '#f9e2af', data: [], show: true },
     { label: 'Vận tốc thực (v_odom)', color: '#89b4fa', data: [], show: true }
@@ -286,7 +342,6 @@ HTML_PAGE = """<!DOCTYPE html>
     { label: 'Sai số vận tốc góc e_w (rad/s)', color: '#fab387', data: [], show: true }
   ];
 
-  // Dữ liệu Tab 2: 5 Đồ thị EKF
   let ekfXSeries = [
     { label: 'X Odom (/odom)', color: '#f38ba8', data: [], show: true },
     { label: 'X EKF (/odometry/filtered)', color: '#89b4fa', data: [], show: true }
@@ -308,15 +363,22 @@ HTML_PAGE = """<!DOCTYPE html>
     { label: 'ωz EKF (/odometry/filtered)', color: '#a6e3a1', data: [], show: true }
   ];
 
-  // Dữ liệu Tab 3: Quỹ đạo 2D
   let trajData = [
-    { label: '/odom', color: '#f38ba8', pts: [], show: true },
-    { label: '/odometry/filtered', color: '#89b4fa', pts: [], show: true },
-    { label: 'TF map→base', color: '#a6e3a1', pts: [], show: true },
-    { label: '/plan (A*)', color: '#f9e2af', pts: [], show: true }
+    { label: 'Odom (/odom)', color: '#f38ba8', pts: [], show: true },
+    { label: 'EKF (/odometry/filtered)', color: '#89b4fa', pts: [], show: true },
+    { label: 'SLAM (TF:map->base_footprint)', color: '#a6e3a1', pts: [], show: true },
+    { label: 'A* Path (/plan)', color: '#f9e2af', pts: [], show: true }
+  ];
+  let slamCteSeries = [
+    { label: 'Sai số lệch quỹ đạo A* - CTE (m)', color: '#f38ba8', data: [], show: true },
+    { label: 'Khoảng cách tới đích Goal (m)', color: '#f9e2af', data: [], show: true }
+  ];
+  let slamYawSeries = [
+    { label: 'Yaw Odom', color: '#f38ba8', data: [], show: true },
+    { label: 'Yaw EKF', color: '#89b4fa', data: [], show: true },
+    { label: 'Yaw SLAM', color: '#a6e3a1', data: [], show: true }
   ];
 
-  // Dữ liệu Tab 4: Tùy chọn
   let customSeries = [
     { label: '/cmd_vel [v]', topic: '/cmd_vel', field: 'v', color: '#f9e2af', data: [], show: true },
     { label: '/odom [v]', topic: '/odom', field: 'v', color: '#89b4fa', data: [], show: true }
@@ -357,6 +419,9 @@ HTML_PAGE = """<!DOCTYPE html>
     bindLegend('leg_ekf_wz', ekfWzSeries);
 
     bindLegend('leg_traj', trajData);
+    bindLegend('leg_slam_cte', slamCteSeries);
+    bindLegend('leg_slam_yaw', slamYawSeries);
+
     bindLegend('leg_custom', customSeries);
   }
   renderAllLegends();
@@ -390,6 +455,23 @@ HTML_PAGE = """<!DOCTYPE html>
     renderAllLegends();
   }
 
+  function updateSlamLabels() {
+    const odomT = document.getElementById('slamOdomTopic').value || '/odom';
+    const ekfT  = document.getElementById('slamEkfTopic').value || '/odometry/filtered';
+    const slamT = document.getElementById('slamPoseTopic').value || 'TF:map->base_footprint';
+    const pathT = document.getElementById('slamPathTopic').value || '/plan';
+
+    trajData[0].label = `Odom (${odomT})`;
+    trajData[1].label = `EKF (${ekfT})`;
+    trajData[2].label = `SLAM (${slamT})`;
+    trajData[3].label = `A* Path (${pathT})`;
+
+    slamYawSeries[0].label = `Yaw Odom (${odomT})`;
+    slamYawSeries[1].label = `Yaw EKF (${ekfT})`;
+    slamYawSeries[2].label = `Yaw SLAM (${slamT})`;
+    renderAllLegends();
+  }
+
   async function syncYawRef() {
     await fetch('/api/sync_yaw');
   }
@@ -397,15 +479,22 @@ HTML_PAGE = """<!DOCTYPE html>
   async function refreshTopics() {
     try {
       const res = await fetch('/api/topics');
-      const topics = await res.json();
+      const data = await res.json();
+      const topics = data.topics || [];
+      const pathTopics = data.path_topics || [];
+
       const selectors = [
         { id: 'pidRefTopic', def: '/cmd_vel' },
         { id: 'pidFbTopic', def: '/odom' },
         { id: 'ekfOdomTopic', def: '/odom' },
         { id: 'ekfImuTopic', def: '/imu' },
         { id: 'ekfFilteredTopic', def: '/odometry/filtered' },
+        { id: 'slamOdomTopic', def: '/odom' },
+        { id: 'slamEkfTopic', def: '/odometry/filtered' },
+        { id: 'slamPoseTopic', def: 'TF:map->base_footprint' },
         { id: 'customTopicSelect', def: '/odom' }
       ];
+
       selectors.forEach(selObj => {
         const sel = document.getElementById(selObj.id);
         if (!sel) return;
@@ -420,8 +509,24 @@ HTML_PAGE = """<!DOCTYPE html>
         });
         if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
       });
+
+      const pathSel = document.getElementById('slamPathTopic');
+      if (pathSel) {
+        const curPath = pathSel.value || '/plan';
+        pathSel.innerHTML = '';
+        pathTopics.forEach(pt => {
+          const opt = document.createElement('option');
+          opt.value = pt.name;
+          const status = pt.pts > 0 ? `🟢 (${pt.pts} điểm)` : `⚪ (Chờ đường đi)`;
+          opt.text = `${status} ${pt.name} [Path]`;
+          pathSel.appendChild(opt);
+        });
+        if ([...pathSel.options].some(o => o.value === curPath)) pathSel.value = curPath;
+      }
+
       updatePidLabels();
       updateEkfLabels();
+      updateSlamLabels();
     } catch (e) {}
   }
 
@@ -495,7 +600,7 @@ HTML_PAGE = """<!DOCTYPE html>
     canvas.width = canvas.clientWidth;
     canvas.height = canvas.clientHeight;
     const W = canvas.width, H = canvas.height;
-    const pad = 36;
+    const pad = 38;
     ctx.clearRect(0, 0, W, H);
 
     let allX = [-2, 2], allY = [-2, 2];
@@ -519,7 +624,7 @@ HTML_PAGE = """<!DOCTYPE html>
     trajData.forEach((t, idx) => {
       if (!t.show || t.pts.length === 0) return;
       ctx.strokeStyle = t.color;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = idx === 3 ? 2.2 : 2.0;
       if (idx === 3) ctx.setLineDash([5, 4]); else ctx.setLineDash([]);
       ctx.beginPath();
       t.pts.forEach((p, i) => {
@@ -529,6 +634,14 @@ HTML_PAGE = """<!DOCTYPE html>
       });
       ctx.stroke();
       ctx.setLineDash([]);
+
+      const last = t.pts[t.pts.length - 1];
+      const lx = pad + ((last.x - minX) / (maxX - minX)) * (W - 2 * pad);
+      const ly = pad + (1 - (last.y - minY) / (maxY - minY)) * (H - 2 * pad);
+      ctx.fillStyle = t.color;
+      ctx.beginPath();
+      ctx.arc(lx, ly, idx === 3 ? 5 : 4, 0, Math.PI * 2);
+      ctx.fill();
     });
   }
 
@@ -546,6 +659,8 @@ HTML_PAGE = """<!DOCTYPE html>
       drawLinePlot('c_ekf_wz', ekfWzSeries, true);
     } else if (activeTab === 'tab_slam') {
       drawTrajPlot('c_traj');
+      drawLinePlot('c_slam_cte', slamCteSeries, false);
+      drawLinePlot('c_slam_yaw', slamYawSeries, false);
     } else if (activeTab === 'tab_custom') {
       drawLinePlot('c_custom', customSeries, false);
     }
@@ -554,6 +669,24 @@ HTML_PAGE = """<!DOCTYPE html>
   function pushVal(arr, val) {
     arr.push(val);
     if (arr.length > maxPts) arr.shift();
+  }
+
+  function calcPathMetrics(rx, ry, pathPts) {
+    if (!pathPts || pathPts.length === 0) {
+      return { length: 0.0, distGoal: 0.0, cte: 0.0, count: 0 };
+    }
+    let totalLen = 0.0;
+    let minDist = Infinity;
+    for (let i = 0; i < pathPts.length; i++) {
+      const d = Math.hypot(pathPts[i].x - rx, pathPts[i].y - ry);
+      if (d < minDist) minDist = d;
+      if (i > 0) {
+        totalLen += Math.hypot(pathPts[i].x - pathPts[i-1].x, pathPts[i].y - pathPts[i-1].y);
+      }
+    }
+    const goal = pathPts[pathPts.length - 1];
+    const distGoal = Math.hypot(goal.x - rx, goal.y - ry);
+    return { length: totalLen, distGoal: distGoal, cte: minDist, count: pathPts.length };
   }
 
   async function loop() {
@@ -578,7 +711,7 @@ HTML_PAGE = """<!DOCTYPE html>
       const tp = d.topics;
       const defaultObj = {x:0, y:0, yaw:0, v:0, vy:0, w:0, cov_x:0, cov_y:0, cov_yaw:0, cov_vx:0};
 
-      // --- 1. XỬ LÝ DỮ LIỆU TAB PID ---
+      // --- 1. TAB PID ---
       const refTopic = document.getElementById('pidRefTopic').value || '/cmd_vel';
       const fbTopic  = document.getElementById('pidFbTopic').value || '/odom';
       const yawMode  = document.getElementById('pidYawRefMode').value;
@@ -611,7 +744,7 @@ HTML_PAGE = """<!DOCTYPE html>
       pushVal(pidErrSeries[0].data, ev);
       pushVal(pidErrSeries[1].data, ew);
 
-      // --- 2. XỬ LÝ DỮ LIỆU TAB EKF (5 ĐỒ THỊ) ---
+      // --- 2. TAB EKF (5 ĐỒ THỊ) ---
       const ekfOdomT = document.getElementById('ekfOdomTopic').value || '/odom';
       const ekfImuT  = document.getElementById('ekfImuTopic').value || '/imu';
       const ekfFiltT = document.getElementById('ekfFilteredTopic').value || '/odometry/filtered';
@@ -620,23 +753,17 @@ HTML_PAGE = """<!DOCTYPE html>
       const imuData  = tp[ekfImuT]  || defaultObj;
       const ekfData  = tp[ekfFiltT] || defaultObj;
 
-      // 1. Vị trí X: X Odom vs X EKF
       pushVal(ekfXSeries[0].data, odomData.x);
       pushVal(ekfXSeries[1].data, ekfData.x);
-      // 2. Vị trí Y: Y Odom vs Y EKF
       pushVal(ekfYSeries[0].data, odomData.y);
       pushVal(ekfYSeries[1].data, ekfData.y);
-      // 3. Góc Heading/Yaw: Yaw Odom vs Yaw EKF
       pushVal(ekfYawSeries[0].data, odomData.yaw);
       pushVal(ekfYawSeries[1].data, ekfData.yaw);
-      // 4. Vận tốc dài: Vx Odom vs Vx EKF
       pushVal(ekfVxSeries[0].data, odomData.v);
       pushVal(ekfVxSeries[1].data, ekfData.v);
-      // 5. Vận tốc góc: ωz IMU vs ωz EKF
       pushVal(ekfWzSeries[0].data, imuData.w);
       pushVal(ekfWzSeries[1].data, ekfData.w);
 
-      // Cập nhật KPI của Tab EKF
       document.getElementById('kpi_ekf_pos').innerText =
         `Odom:(${odomData.x.toFixed(2)}, ${odomData.y.toFixed(2)}) | EKF:(${ekfData.x.toFixed(2)}, ${ekfData.y.toFixed(2)})`;
       document.getElementById('kpi_ekf_yaw').innerText =
@@ -646,33 +773,61 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById('kpi_ekf_hz').innerText =
         `Odom: ${d.hz.odom.toFixed(1)}Hz | IMU: ${d.hz.imu.toFixed(1)}Hz | EKF: ${d.hz.ekf.toFixed(1)}Hz`;
 
-      // --- 3. CẬP NHẬT TAB SLAM & CUSTOM ---
+      // --- 3. TAB SLAM & A* ---
+      const sOdomT = document.getElementById('slamOdomTopic').value || '/odom';
+      const sEkfT  = document.getElementById('slamEkfTopic').value || '/odometry/filtered';
+      const sPoseT = document.getElementById('slamPoseTopic').value || 'TF:map->base_footprint';
+      const sPathT = document.getElementById('slamPathTopic').value || '/plan';
+
+      const sOdom = tp[sOdomT] || defaultObj;
+      const sEkf  = tp[sEkfT]  || defaultObj;
+      const sSlam = tp[sPoseT] || defaultObj;
+      const activePlan = (d.plans && d.plans[sPathT]) ? d.plans[sPathT] : [];
+
+      trajData[0].pts.push({x: sOdom.x, y: sOdom.y});
+      trajData[1].pts.push({x: sEkf.x, y: sEkf.y});
+      trajData[2].pts.push({x: sSlam.x, y: sSlam.y});
+      if (trajData[0].pts.length > 400) {
+        trajData[0].pts.shift(); trajData[1].pts.shift(); trajData[2].pts.shift();
+      }
+      trajData[3].pts = activePlan;
+
+      const pm = calcPathMetrics(sSlam.x, sSlam.y, activePlan);
+      pushVal(slamCteSeries[0].data, pm.cte);
+      pushVal(slamCteSeries[1].data, pm.distGoal);
+
+      pushVal(slamYawSeries[0].data, sOdom.yaw);
+      pushVal(slamYawSeries[1].data, sEkf.yaw);
+      pushVal(slamYawSeries[2].data, sSlam.yaw);
+
+      const diffSlamEkf  = Math.hypot(sSlam.x - sEkf.x, sSlam.y - sEkf.y);
+      const diffSlamOdom = Math.hypot(sSlam.x - sOdom.x, sSlam.y - sOdom.y);
+
+      document.getElementById('kpi_slam_pose').innerText =
+        `X: ${sSlam.x.toFixed(2)} | Y: ${sSlam.y.toFixed(2)} | Yaw: ${sSlam.yaw.toFixed(1)}°`;
+      document.getElementById('kpi_slam_path').innerText =
+        `Số điểm: ${pm.count} | Chiều dài: ${pm.length.toFixed(2)} m`;
+      document.getElementById('kpi_slam_goal').innerText =
+        `Cách đích: ${pm.distGoal.toFixed(2)} m | CTE: ${pm.cte.toFixed(3)} m`;
+      document.getElementById('kpi_slam_diff').innerText =
+        `${diffSlamEkf.toFixed(3)} m / ${diffSlamOdom.toFixed(3)} m`;
+
+      // --- 4. TAB CUSTOM ---
       customSeries.forEach(s => {
         const val = (tp[s.topic] && tp[s.topic][s.field] !== undefined) ? tp[s.topic][s.field] : 0;
         pushVal(s.data, val);
       });
 
-      const slam = tp['TF:map->base_footprint'] || defaultObj;
-      trajData[0].pts.push({x: odomData.x, y: odomData.y});
-      trajData[1].pts.push({x: ekfData.x, y: ekfData.y});
-      trajData[2].pts.push({x: slam.x, y: slam.y});
-      if (trajData[0].pts.length > 400) {
-        trajData[0].pts.shift(); trajData[1].pts.shift(); trajData[2].pts.shift();
-      }
-      trajData[3].pts = d.plan || [];
-
       redrawAll();
 
-      // Lưu đầy đủ cả dữ liệu PID và 5 đồ thị EKF vào CSV
       logCSV.push([
         d.time.toFixed(2),
         refObj.v.toFixed(4), odomData.v.toFixed(4), ekfData.v.toFixed(4),
-        odomData.x.toFixed(4), ekfData.x.toFixed(4),
-        odomData.y.toFixed(4), ekfData.y.toFixed(4),
-        yawRef.toFixed(2), odomData.yaw.toFixed(2), ekfData.yaw.toFixed(2),
+        odomData.x.toFixed(4), ekfData.x.toFixed(4), sSlam.x.toFixed(4),
+        odomData.y.toFixed(4), ekfData.y.toFixed(4), sSlam.y.toFixed(4),
+        yawRef.toFixed(2), odomData.yaw.toFixed(2), ekfData.yaw.toFixed(2), sSlam.yaw.toFixed(2),
         refObj.w.toFixed(4), imuData.w.toFixed(4), ekfData.w.toFixed(4),
-        ekfData.vy.toFixed(4),
-        ekfData.cov_x.toExponential(3), ekfData.cov_y.toExponential(3), ekfData.cov_yaw.toExponential(3), ekfData.cov_vx.toExponential(3)
+        pm.cte.toFixed(4), pm.distGoal.toFixed(4)
       ]);
     } catch (e) {
       const badge = document.getElementById('connBadge');
@@ -685,17 +840,18 @@ HTML_PAGE = """<!DOCTYPE html>
     timeHistory = [];
     logCSV = [];
     [pidVSeries, pidYawSeries, pidWSeries, pidErrSeries,
-     ekfXSeries, ekfYSeries, ekfYawSeries, ekfVxSeries, ekfWzSeries, customSeries].forEach(g => g.forEach(s => s.data = []));
+     ekfXSeries, ekfYSeries, ekfYawSeries, ekfVxSeries, ekfWzSeries,
+     slamCteSeries, slamYawSeries, customSeries].forEach(g => g.forEach(s => s.data = []));
     trajData.forEach(t => t.pts = []);
     redrawAll();
   }
 
   function exportCSV() {
-    let csv = "time,v_ref,vx_odom,vx_ekf,x_odom,x_ekf,y_odom,y_ekf,yaw_ref_deg,yaw_odom_deg,yaw_ekf_deg,w_ref,wz_imu,wz_ekf,vy_ekf,pose_cov_0_x,pose_cov_7_y,pose_cov_35_yaw,twist_cov_0_vx\\n";
+    let csv = "time,v_ref,vx_odom,vx_ekf,x_odom,x_ekf,x_slam,y_odom,y_ekf,y_slam,yaw_ref_deg,yaw_odom_deg,yaw_ekf_deg,yaw_slam_deg,w_ref,wz_imu,wz_ekf,astar_cte_m,astar_goal_dist_m\\n";
     logCSV.forEach(r => { csv += r.join(",") + "\\n"; });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-    a.download = 'ros2_pid_ekf_comparison.csv';
+    a.download = 'ros2_pid_ekf_slam_data.csv';
     a.click();
   }
 
@@ -724,6 +880,7 @@ class WebTelemetryNode(Node):
         super().__init__('web_telemetry_node')
         self.start_time = time.time()
         self.subscribed_topics = {}
+        self.subscribed_paths = {}
         self.topic_values = {}
         self.topic_last_time = {}
         self.topic_msg_counts = {}
@@ -734,14 +891,13 @@ class WebTelemetryNode(Node):
         self.goal_yaw_ref = 0.0
         self.yaw_initialized = False
 
-        for k in ['/cmd_vel', '/odom', '/odometry/filtered', '/imu', 'TF:map->base_footprint']:
+        for k in ['/cmd_vel', '/odom', '/odometry/filtered', '/imu', '/pose', 'TF:map->base_footprint']:
             self.topic_values[k] = empty_topic_dict()
             self.topic_last_time[k] = 0.0
             self.topic_msg_counts[k] = 0
             self.topic_hz[k] = 0.0
 
-        self.plan_data = []
-        self.create_subscription(Path, '/plan', self.plan_cb, 10)
+        self.plans = {'/plan': []}
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
@@ -752,9 +908,23 @@ class WebTelemetryNode(Node):
 
     def discover_topics(self):
         for name, types in self.get_topic_names_and_types():
-            if name in self.subscribed_topics or not types:
+            if not types:
                 continue
             msg_type_str = types[0]
+
+            if msg_type_str == 'nav_msgs/msg/Path' and name not in self.subscribed_paths:
+                self.plans[name] = []
+                self.create_subscription(
+                    Path, name,
+                    lambda msg, t_name=name: self.plan_cb(msg, t_name),
+                    10
+                )
+                self.subscribed_paths[name] = msg_type_str
+                continue
+
+            if name in self.subscribed_topics:
+                continue
+
             if msg_type_str in TYPE_MAP:
                 msg_cls = TYPE_MAP[msg_type_str]
                 if name not in self.topic_values:
@@ -816,9 +986,9 @@ class WebTelemetryNode(Node):
             d['cov_y'] = float(msg.pose.covariance[7])
             d['cov_yaw'] = float(msg.pose.covariance[35])
 
-    def plan_cb(self, msg):
-        step = max(1, len(msg.poses) // 40)
-        self.plan_data = [{'x': p.pose.position.x, 'y': p.pose.position.y} for p in msg.poses[::step]]
+    def plan_cb(self, msg, topic_name='/plan'):
+        step = max(1, len(msg.poses) // 60)
+        self.plans[topic_name] = [{'x': p.pose.position.x, 'y': p.pose.position.y} for p in msg.poses[::step]]
         if len(msg.poses) > 3:
             ox = self.topic_values['/odom']['x']
             oy = self.topic_values['/odom']['y']
@@ -845,6 +1015,7 @@ class WebTelemetryNode(Node):
             d['y'] = t.transform.translation.y
             d['yaw'] = quat_to_yaw_deg(t.transform.rotation)
             self.topic_last_time['TF:map->base_footprint'] = now
+            self.topic_msg_counts['TF:map->base_footprint'] = self.topic_msg_counts.get('TF:map->base_footprint', 0) + 1
         except Exception:
             pass
 
@@ -869,12 +1040,33 @@ class WebTelemetryNode(Node):
         res = []
         for k, v in sorted(self.subscribed_topics.items()):
             res.append({'name': k, 'type': v, 'hz': self.topic_hz.get(k, 0.0)})
-        res.append({'name': 'TF:map->base_footprint', 'type': 'tf2_msgs/Transform', 'hz': self.topic_hz.get('TF:map->base_footprint', 0.0)})
-        return res
+        res.append({
+            'name': 'TF:map->base_footprint',
+            'type': 'tf2_msgs/Transform',
+            'hz': self.topic_hz.get('TF:map->base_footprint', 0.0)
+        })
+
+        path_res = []
+        all_paths = set(list(self.subscribed_paths.keys()) + ['/plan'])
+        for pk in sorted(all_paths):
+            pts_cnt = len(self.plans.get(pk, []))
+            path_res.append({'name': pk, 'pts': pts_cnt})
+
+        return {'topics': res, 'path_topics': path_res}
 
 ros_node = None
 
 class DashboardHandler(BaseHTTPRequestHandler):
+    def _send_bytes(self, content_type, data_bytes):
+        try:
+            self.send_response(200)
+            self.send_header('Content-type', content_type)
+            self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
+            self.end_headers()
+            self.wfile.write(data_bytes)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     def do_GET(self):
         if self.path == '/api/data':
             now = time.time()
@@ -889,27 +1081,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 'integrated_yaw_ref': ros_node.integrated_yaw_ref,
                 'goal_yaw_ref': ros_node.goal_yaw_ref,
                 'topics': ros_node.topic_values,
-                'plan': ros_node.plan_data
+                'plans': ros_node.plans
             }
-            self.send_response(200)
-            self.send_header('Content-type', 'application/json')
-            self.end_headers()
-            self.wfile.write(json.dumps(payload).encode('utf-8'))
+            self._send_bytes('application/json', json.dumps(payload).encode('utf-8'))
         elif self.path == '/api/topics':
-            self.send_response(200)
-            self.send_header('Content-type', 'application/json')
-            self.end_headers()
-            self.wfile.write(json.dumps(ros_node.get_available_topics()).encode('utf-8'))
+            self._send_bytes('application/json', json.dumps(ros_node.get_available_topics()).encode('utf-8'))
         elif self.path == '/api/sync_yaw':
             ros_node.integrated_yaw_ref = ros_node.topic_values['/odom']['yaw']
-            self.send_response(200)
-            self.end_headers()
-            self.wfile.write(b'OK')
+            self._send_bytes('text/plain', b'OK')
         else:
-            self.send_response(200)
-            self.send_header('Content-type', 'text/html; charset=utf-8')
-            self.end_headers()
-            self.wfile.write(HTML_PAGE.encode('utf-8'))
+            self._send_bytes('text/html; charset=utf-8', HTML_PAGE.encode('utf-8'))
 
     def log_message(self, format, *args):
         return
@@ -919,12 +1100,13 @@ def main():
     rclpy.init()
     ros_node = WebTelemetryNode()
 
-    server = HTTPServer(('0.0.0.0', 8080), DashboardHandler)
+    server = ThreadingHTTPServer(('0.0.0.0', 8080), DashboardHandler)
+    server.daemon_threads = True
     server_thread = threading.Thread(target=server.serve_forever, daemon=True)
     server_thread.start()
 
     print("=====================================================")
-    print(" Web Dashboard (PID & 5-Plot EKF): http://localhost:8080")
+    print(" Web Dashboard (PID, EKF & SLAM/A*): http://localhost:8080")
     print(" Nhấn Ctrl+C để dừng.")
     print("=====================================================")
 
@@ -933,7 +1115,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
-        server.shutdown()
+        server.server_close()
         ros_node.destroy_node()
         rclpy.shutdown()
 

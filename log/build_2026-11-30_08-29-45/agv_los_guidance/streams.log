@@ -1,0 +1,24 @@
+[1.340s] Invoking command in '/home/namtruong/xetuhanh/build/agv_los_guidance': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_los_guidance/build --no-deps symlink_data
+[1.623s] running develop
+[1.802s] running egg_info
+[1.802s] creating agv_los_guidance.egg-info
+[1.820s] writing agv_los_guidance.egg-info/PKG-INFO
+[1.821s] writing dependency_links to agv_los_guidance.egg-info/dependency_links.txt
+[1.821s] writing entry points to agv_los_guidance.egg-info/entry_points.txt
+[1.821s] writing requirements to agv_los_guidance.egg-info/requires.txt
+[1.821s] writing top-level names to agv_los_guidance.egg-info/top_level.txt
+[1.821s] writing manifest file 'agv_los_guidance.egg-info/SOURCES.txt'
+[1.853s] reading manifest file 'agv_los_guidance.egg-info/SOURCES.txt'
+[1.853s] writing manifest file 'agv_los_guidance.egg-info/SOURCES.txt'
+[1.871s] running build_ext
+[1.871s] Creating /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv-los-guidance.egg-link (link to .)
+[1.872s] Installing los_node script to /home/namtruong/xetuhanh/install/agv_los_guidance/lib/agv_los_guidance
+[1.872s] 
+[1.873s] Installed /home/namtruong/xetuhanh/build/agv_los_guidance
+[1.873s] running symlink_data
+[1.873s] creating /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index
+[1.873s] creating /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index/resource_index
+[1.873s] creating /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index/resource_index/packages
+[1.874s] symbolically linking /home/namtruong/xetuhanh/build/agv_los_guidance/resource/agv_los_guidance -> /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index/resource_index/packages
+[1.874s] symbolically linking /home/namtruong/xetuhanh/build/agv_los_guidance/package.xml -> /home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance
+[1.899s] Invoked command in '/home/namtruong/xetuhanh/build/agv_los_guidance' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_los_guidance/build --no-deps symlink_data
