@@ -1,4 +1,5 @@
 /home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/config/ekf.yaml
+/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/config/ekf_global.yaml
 /home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/launch/ekf.launch.py
 /home/namtruong/xetuhanh/install/agv_ekf/share/ament_index/resource_index/package_run_dependencies/agv_ekf
 /home/namtruong/xetuhanh/install/agv_ekf/share/ament_index/resource_index/parent_prefix_path/agv_ekf

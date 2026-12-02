@@ -132,6 +132,7 @@ global_costmap:
 planner_server:
   ros__parameters:
     expected_planner_frequency: 10.0
+    costmap_update_timeout: 5.0
     use_sim_time: true
     planner_plugins: ["GridBased"]
 

@@ -95,6 +95,24 @@ def generate_launch_description():
             )
         ]
     )
+        # EKF Global
+    ekf_global_node = Node(
+        package='robot_localization',
+        executable='ekf_node',
+        name='ekf_global_node',
+        output='screen',
+        parameters=[
+            os.path.join(
+                get_package_share_directory('agv_ekf'),
+                'config',
+                'ekf_global.yaml'
+            )
+        ],
+        remappings=[
+            ('/odometry/filtered', '/odometry/global'),
+            ('/set_pose', '/set_pose_global')
+        ]
+    )
 
         # 6. SLAM Toolbox - Mapping
     slam_mapping_cmd = IncludeLaunchDescription(
@@ -235,6 +253,7 @@ def generate_launch_description():
 
     # EKF
     ld.add_action(ekf_node)
+    ld.add_action(ekf_global_node)
 
     # SLAM
     ld.add_action(slam_mapping_cmd)

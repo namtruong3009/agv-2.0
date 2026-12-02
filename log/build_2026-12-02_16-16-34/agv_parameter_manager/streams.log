@@ -1,0 +1,17 @@
+[2.054s] Invoking command in '/home/namtruong/xetuhanh/build/agv_parameter_manager': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_parameter_manager/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_parameter_manager/build --no-deps symlink_data
+[2.387s] running develop
+[2.593s] running egg_info
+[2.611s] writing agv_parameter_manager.egg-info/PKG-INFO
+[2.611s] writing dependency_links to agv_parameter_manager.egg-info/dependency_links.txt
+[2.612s] writing entry points to agv_parameter_manager.egg-info/entry_points.txt
+[2.612s] writing requirements to agv_parameter_manager.egg-info/requires.txt
+[2.612s] writing top-level names to agv_parameter_manager.egg-info/top_level.txt
+[2.648s] reading manifest file 'agv_parameter_manager.egg-info/SOURCES.txt'
+[2.649s] writing manifest file 'agv_parameter_manager.egg-info/SOURCES.txt'
+[2.668s] running build_ext
+[2.669s] Creating /home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages/agv-parameter-manager.egg-link (link to .)
+[2.669s] Installing sql_parameter_node script to /home/namtruong/xetuhanh/install/agv_parameter_manager/lib/agv_parameter_manager
+[2.670s] 
+[2.670s] Installed /home/namtruong/xetuhanh/build/agv_parameter_manager
+[2.670s] running symlink_data
+[2.708s] Invoked command in '/home/namtruong/xetuhanh/build/agv_parameter_manager' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_parameter_manager/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_parameter_manager/build --no-deps symlink_data

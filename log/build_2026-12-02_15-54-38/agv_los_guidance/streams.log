@@ -1,0 +1,17 @@
+[2.098s] Invoking command in '/home/namtruong/xetuhanh/build/agv_los_guidance': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_los_guidance/build --no-deps symlink_data
+[2.415s] running develop
+[2.606s] running egg_info
+[2.624s] writing agv_los_guidance.egg-info/PKG-INFO
+[2.624s] writing dependency_links to agv_los_guidance.egg-info/dependency_links.txt
+[2.625s] writing entry points to agv_los_guidance.egg-info/entry_points.txt
+[2.625s] writing requirements to agv_los_guidance.egg-info/requires.txt
+[2.625s] writing top-level names to agv_los_guidance.egg-info/top_level.txt
+[2.660s] reading manifest file 'agv_los_guidance.egg-info/SOURCES.txt'
+[2.661s] writing manifest file 'agv_los_guidance.egg-info/SOURCES.txt'
+[2.680s] running build_ext
+[2.681s] Creating /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv-los-guidance.egg-link (link to .)
+[2.681s] Installing los_node script to /home/namtruong/xetuhanh/install/agv_los_guidance/lib/agv_los_guidance
+[2.681s] 
+[2.681s] Installed /home/namtruong/xetuhanh/build/agv_los_guidance
+[2.681s] running symlink_data
+[2.715s] Invoked command in '/home/namtruong/xetuhanh/build/agv_los_guidance' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_los_guidance/build --no-deps symlink_data

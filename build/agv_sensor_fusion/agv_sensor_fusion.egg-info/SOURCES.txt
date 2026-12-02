@@ -10,7 +10,11 @@ setup.py
 ../../build/agv_sensor_fusion/agv_sensor_fusion.egg-info/zip-safe
 agv_sensor_fusion/__init__.py
 agv_sensor_fusion/imu_sensor_sim_node.py
+agv_sensor_fusion.egg-info/PKG-INFO
+agv_sensor_fusion.egg-info/SOURCES.txt
+agv_sensor_fusion.egg-info/dependency_links.txt
+agv_sensor_fusion.egg-info/entry_points.txt
+agv_sensor_fusion.egg-info/requires.txt
+agv_sensor_fusion.egg-info/top_level.txt
+agv_sensor_fusion.egg-info/zip-safe
 resource/agv_sensor_fusion
-test/test_copyright.py
-test/test_flake8.py
-test/test_pep257.py

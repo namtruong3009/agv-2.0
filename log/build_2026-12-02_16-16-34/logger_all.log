@@ -1,0 +1,522 @@
+[0.491s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install']
+[0.491s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=16, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7a889dba5220>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7a889dba4fb0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7a889dba4fb0>>, mixin_verb=('build',))
+[0.575s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.575s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.575s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.575s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.575s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.575s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.575s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/namtruong/xetuhanh'
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.575s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.576s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.617s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extensions ['ignore', 'ignore_ament_install']
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extension 'ignore'
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extension 'ignore_ament_install'
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extensions ['colcon_pkg']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extension 'colcon_pkg'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extensions ['colcon_meta']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extension 'colcon_meta'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extensions ['ros']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extension 'ros'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extensions ['cmake', 'python']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extension 'cmake'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extension 'python'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extensions ['python_setup_py']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(maps) by extension 'python_setup_py'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extensions ['ignore', 'ignore_ament_install']
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extension 'ignore'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extension 'ignore_ament_install'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extensions ['colcon_pkg']
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extension 'colcon_pkg'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extensions ['colcon_meta']
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extension 'colcon_meta'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extensions ['ros']
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_base_interface) by extension 'ros'
+[0.624s] DEBUG:colcon.colcon_core.package_identification:Package 'src/agv_base_interface' with type 'ros.ament_python' and name 'agv_base_interface'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extensions ['ignore', 'ignore_ament_install']
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extension 'ignore'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extension 'ignore_ament_install'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extensions ['colcon_pkg']
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extension 'colcon_pkg'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extensions ['colcon_meta']
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extension 'colcon_meta'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extensions ['ros']
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_ekf) by extension 'ros'
+[0.626s] DEBUG:colcon.colcon_core.package_identification:Package 'src/agv_ekf' with type 'ros.ament_cmake' and name 'agv_ekf'
+[0.627s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extensions ['ignore', 'ignore_ament_install']
+[0.627s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extension 'ignore'
+[0.627s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extension 'ignore_ament_install'
+[0.627s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extensions ['colcon_pkg']
+[0.627s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extension 'colcon_pkg'
+[0.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extensions ['colcon_meta']
+[0.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extension 'colcon_meta'
+[0.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extensions ['ros']
+[0.628s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_los_guidance) by extension 'ros'
+[0.629s] DEBUG:colcon.colcon_core.package_identification:Package 'src/agv_los_guidance' with type 'ros.ament_python' and name 'agv_los_guidance'
+[0.629s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extensions ['ignore', 'ignore_ament_install']
+[0.629s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extension 'ignore'
+[0.629s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extension 'ignore_ament_install'
+[0.630s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extensions ['colcon_pkg']
+[0.630s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extension 'colcon_pkg'
+[0.630s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extensions ['colcon_meta']
+[0.630s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extension 'colcon_meta'
+[0.630s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extensions ['ros']
+[0.630s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_parameter_manager) by extension 'ros'
+[0.630s] DEBUG:colcon.colcon_core.package_identification:Package 'src/agv_parameter_manager' with type 'ros.ament_python' and name 'agv_parameter_manager'
+[0.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extensions ['ignore', 'ignore_ament_install']
+[0.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extension 'ignore'
+[0.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extension 'ignore_ament_install'
+[0.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extensions ['colcon_pkg']
+[0.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extension 'colcon_pkg'
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extensions ['colcon_meta']
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extension 'colcon_meta'
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extensions ['ros']
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_pid_controller) by extension 'ros'
+[0.633s] DEBUG:colcon.colcon_core.package_identification:Package 'src/agv_pid_controller' with type 'ros.ament_cmake' and name 'agv_pid_controller'
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extensions ['ignore', 'ignore_ament_install']
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extension 'ignore'
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extension 'ignore_ament_install'
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extensions ['colcon_pkg']
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extension 'colcon_pkg'
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extensions ['colcon_meta']
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extension 'colcon_meta'
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extensions ['ros']
+[0.633s] Level 1:colcon.colcon_core.package_identification:_identify(src/agv_sensor_fusion) by extension 'ros'
+[0.634s] DEBUG:colcon.colcon_core.package_identification:Package 'src/agv_sensor_fusion' with type 'ros.ament_python' and name 'agv_sensor_fusion'
+[0.634s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extensions ['ignore', 'ignore_ament_install']
+[0.634s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extension 'ignore'
+[0.634s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extension 'ignore_ament_install'
+[0.634s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extensions ['colcon_pkg']
+[0.634s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extension 'colcon_pkg'
+[0.634s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extensions ['colcon_meta']
+[0.634s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extension 'colcon_meta'
+[0.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extensions ['ros']
+[0.635s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_description) by extension 'ros'
+[0.635s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robot_description' with type 'ros.ament_cmake' and name 'robot_description'
+[0.635s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extensions ['ignore', 'ignore_ament_install']
+[0.635s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extension 'ignore'
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extension 'ignore_ament_install'
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extensions ['colcon_pkg']
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extension 'colcon_pkg'
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extensions ['colcon_meta']
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extension 'colcon_meta'
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extensions ['ros']
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extension 'ros'
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extensions ['cmake', 'python']
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extension 'cmake'
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extension 'python'
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extensions ['python_setup_py']
+[0.636s] Level 1:colcon.colcon_core.package_identification:_identify(worlds) by extension 'python_setup_py'
+[0.636s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.636s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.636s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.636s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.636s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.675s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.675s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.696s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 7 installed packages in /home/namtruong/xetuhanh/install
+[0.709s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 15 installed packages in /home/namtruong/turtlebot3_ws/install
+[0.713s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 396 installed packages in /opt/ros/jazzy
+[0.715s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'cmake_args' from command line to 'None'
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'cmake_target' from command line to 'None'
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'cmake_clean_cache' from command line to 'False'
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'cmake_clean_first' from command line to 'False'
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'cmake_force_configure' from command line to 'False'
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'ament_cmake_args' from command line to 'None'
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'catkin_cmake_args' from command line to 'None'
+[0.950s] Level 5:colcon.colcon_core.verb:set package 'agv_base_interface' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.950s] DEBUG:colcon.colcon_core.verb:Building package 'agv_base_interface' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/namtruong/xetuhanh/build/agv_base_interface', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/namtruong/xetuhanh/install/agv_base_interface', 'merge_install': False, 'path': '/home/namtruong/xetuhanh/src/agv_base_interface', 'symlink_install': True, 'test_result_base': None}
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'cmake_args' from command line to 'None'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'cmake_target' from command line to 'None'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'cmake_clean_cache' from command line to 'False'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'cmake_clean_first' from command line to 'False'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'cmake_force_configure' from command line to 'False'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'ament_cmake_args' from command line to 'None'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'catkin_cmake_args' from command line to 'None'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_ekf' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.951s] DEBUG:colcon.colcon_core.verb:Building package 'agv_ekf' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/namtruong/xetuhanh/build/agv_ekf', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/namtruong/xetuhanh/install/agv_ekf', 'merge_install': False, 'path': '/home/namtruong/xetuhanh/src/agv_ekf', 'symlink_install': True, 'test_result_base': None}
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'cmake_args' from command line to 'None'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'cmake_target' from command line to 'None'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'cmake_clean_cache' from command line to 'False'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'cmake_clean_first' from command line to 'False'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'cmake_force_configure' from command line to 'False'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'ament_cmake_args' from command line to 'None'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'catkin_cmake_args' from command line to 'None'
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_los_guidance' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.951s] DEBUG:colcon.colcon_core.verb:Building package 'agv_los_guidance' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/namtruong/xetuhanh/build/agv_los_guidance', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/namtruong/xetuhanh/install/agv_los_guidance', 'merge_install': False, 'path': '/home/namtruong/xetuhanh/src/agv_los_guidance', 'symlink_install': True, 'test_result_base': None}
+[0.951s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'cmake_args' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'cmake_target' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'cmake_clean_cache' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'cmake_clean_first' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'cmake_force_configure' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'ament_cmake_args' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'catkin_cmake_args' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_parameter_manager' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.952s] DEBUG:colcon.colcon_core.verb:Building package 'agv_parameter_manager' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/namtruong/xetuhanh/build/agv_parameter_manager', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/namtruong/xetuhanh/install/agv_parameter_manager', 'merge_install': False, 'path': '/home/namtruong/xetuhanh/src/agv_parameter_manager', 'symlink_install': True, 'test_result_base': None}
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'cmake_args' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'cmake_target' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'cmake_clean_cache' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'cmake_clean_first' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'cmake_force_configure' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'ament_cmake_args' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'catkin_cmake_args' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_pid_controller' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.952s] DEBUG:colcon.colcon_core.verb:Building package 'agv_pid_controller' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/namtruong/xetuhanh/build/agv_pid_controller', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/namtruong/xetuhanh/install/agv_pid_controller', 'merge_install': False, 'path': '/home/namtruong/xetuhanh/src/agv_pid_controller', 'symlink_install': True, 'test_result_base': None}
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'cmake_args' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'cmake_target' from command line to 'None'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'cmake_clean_cache' from command line to 'False'
+[0.952s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'cmake_clean_first' from command line to 'False'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'cmake_force_configure' from command line to 'False'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'ament_cmake_args' from command line to 'None'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'catkin_cmake_args' from command line to 'None'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'agv_sensor_fusion' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.953s] DEBUG:colcon.colcon_core.verb:Building package 'agv_sensor_fusion' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/namtruong/xetuhanh/build/agv_sensor_fusion', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/namtruong/xetuhanh/install/agv_sensor_fusion', 'merge_install': False, 'path': '/home/namtruong/xetuhanh/src/agv_sensor_fusion', 'symlink_install': True, 'test_result_base': None}
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'cmake_args' from command line to 'None'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'cmake_target' from command line to 'None'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'robot_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.953s] DEBUG:colcon.colcon_core.verb:Building package 'robot_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/namtruong/xetuhanh/build/robot_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/namtruong/xetuhanh/install/robot_description', 'merge_install': False, 'path': '/home/namtruong/xetuhanh/src/robot_description', 'symlink_install': True, 'test_result_base': None}
+[0.953s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.954s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.955s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/namtruong/xetuhanh/src/agv_base_interface' with build type 'ament_python'
+[0.955s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_base_interface', 'ament_prefix_path')
+[0.964s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.965s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/hook/ament_prefix_path.ps1'
+[0.967s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/hook/ament_prefix_path.dsv'
+[0.968s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/hook/ament_prefix_path.sh'
+[0.969s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.969s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.974s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/namtruong/xetuhanh/src/agv_ekf' with build type 'ament_cmake'
+[0.974s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/namtruong/xetuhanh/src/agv_ekf'
+[0.975s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.975s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.980s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/namtruong/xetuhanh/src/agv_sensor_fusion' with build type 'ament_python'
+[0.980s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_sensor_fusion', 'ament_prefix_path')
+[0.981s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/hook/ament_prefix_path.ps1'
+[0.982s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/hook/ament_prefix_path.dsv'
+[0.982s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/hook/ament_prefix_path.sh'
+[0.983s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.983s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.987s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/namtruong/xetuhanh/src/agv_los_guidance' with build type 'ament_python'
+[0.988s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_los_guidance', 'ament_prefix_path')
+[0.988s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/hook/ament_prefix_path.ps1'
+[0.989s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/hook/ament_prefix_path.dsv'
+[0.989s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/hook/ament_prefix_path.sh'
+[0.990s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.990s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.994s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/namtruong/xetuhanh/src/agv_parameter_manager' with build type 'ament_python'
+[0.994s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_parameter_manager', 'ament_prefix_path')
+[0.995s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/hook/ament_prefix_path.ps1'
+[0.996s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/hook/ament_prefix_path.dsv'
+[0.996s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/hook/ament_prefix_path.sh'
+[0.997s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.997s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.001s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/namtruong/xetuhanh/src/agv_pid_controller' with build type 'ament_cmake'
+[1.002s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/namtruong/xetuhanh/src/agv_pid_controller'
+[1.002s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.002s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.207s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/namtruong/xetuhanh/src/agv_base_interface'
+[1.207s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.207s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.218s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/agv_ekf': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy /usr/bin/cmake --build /home/namtruong/xetuhanh/build/agv_ekf -- -j16 -l16
+[1.417s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/namtruong/xetuhanh/src/agv_sensor_fusion'
+[1.417s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.418s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.611s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/namtruong/xetuhanh/src/agv_los_guidance'
+[1.612s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.612s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.809s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/namtruong/xetuhanh/src/agv_parameter_manager'
+[1.809s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.809s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.818s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/agv_ekf' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy /usr/bin/cmake --build /home/namtruong/xetuhanh/build/agv_ekf -- -j16 -l16
+[1.831s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/agv_ekf': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy /usr/bin/cmake --install /home/namtruong/xetuhanh/build/agv_ekf
+[1.835s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/agv_pid_controller': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy /usr/bin/cmake --build /home/namtruong/xetuhanh/build/agv_pid_controller -- -j16 -l16
+[1.866s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(agv_ekf)
+[1.866s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/agv_ekf' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy /usr/bin/cmake --install /home/namtruong/xetuhanh/build/agv_ekf
+[1.874s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf' for CMake module files
+[1.874s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf' for CMake config files
+[1.875s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_ekf', 'cmake_prefix_path')
+[1.875s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/hook/cmake_prefix_path.ps1'
+[1.876s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/hook/cmake_prefix_path.dsv'
+[1.876s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/hook/cmake_prefix_path.sh'
+[1.877s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf/bin'
+[1.877s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf/lib/pkgconfig/agv_ekf.pc'
+[1.877s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf/lib/python3.12/site-packages'
+[1.877s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf/bin'
+[1.877s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.ps1'
+[1.878s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.dsv'
+[1.879s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.sh'
+[1.880s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.bash'
+[1.881s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.zsh'
+[1.882s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/agv_ekf/share/colcon-core/packages/agv_ekf)
+[1.882s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(agv_ekf)
+[1.883s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf' for CMake module files
+[1.883s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf' for CMake config files
+[1.883s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_ekf', 'cmake_prefix_path')
+[1.883s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/hook/cmake_prefix_path.ps1'
+[1.884s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/hook/cmake_prefix_path.dsv'
+[1.884s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/hook/cmake_prefix_path.sh'
+[1.885s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf/bin'
+[1.885s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf/lib/pkgconfig/agv_ekf.pc'
+[1.885s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf/lib/python3.12/site-packages'
+[1.885s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_ekf/bin'
+[1.886s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.ps1'
+[1.886s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.dsv'
+[1.887s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.sh'
+[1.887s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.bash'
+[1.888s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_ekf/share/agv_ekf/package.zsh'
+[1.888s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/agv_ekf/share/colcon-core/packages/agv_ekf)
+[2.016s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/agv_pid_controller' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy /usr/bin/cmake --build /home/namtruong/xetuhanh/build/agv_pid_controller -- -j16 -l16
+[2.019s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/agv_pid_controller': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy /usr/bin/cmake --install /home/namtruong/xetuhanh/build/agv_pid_controller
+[2.052s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(agv_pid_controller)
+[2.053s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller' for CMake module files
+[2.053s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/agv_pid_controller' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy /usr/bin/cmake --install /home/namtruong/xetuhanh/build/agv_pid_controller
+[2.054s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller' for CMake config files
+[2.054s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_pid_controller', 'cmake_prefix_path')
+[2.054s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/hook/cmake_prefix_path.ps1'
+[2.055s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/hook/cmake_prefix_path.dsv'
+[2.055s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/hook/cmake_prefix_path.sh'
+[2.056s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/lib'
+[2.056s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/bin'
+[2.056s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/lib/pkgconfig/agv_pid_controller.pc'
+[2.056s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/lib/python3.12/site-packages'
+[2.056s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/bin'
+[2.057s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.ps1'
+[2.057s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.dsv'
+[2.058s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.sh'
+[2.058s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.bash'
+[2.058s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.zsh'
+[2.059s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/agv_pid_controller/share/colcon-core/packages/agv_pid_controller)
+[2.059s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(agv_pid_controller)
+[2.059s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller' for CMake module files
+[2.060s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller' for CMake config files
+[2.060s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_pid_controller', 'cmake_prefix_path')
+[2.060s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/hook/cmake_prefix_path.ps1'
+[2.061s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/hook/cmake_prefix_path.dsv'
+[2.061s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/hook/cmake_prefix_path.sh'
+[2.062s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/lib'
+[2.062s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/bin'
+[2.062s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/lib/pkgconfig/agv_pid_controller.pc'
+[2.062s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/lib/python3.12/site-packages'
+[2.062s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_pid_controller/bin'
+[2.062s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.ps1'
+[2.063s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.dsv'
+[2.064s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.sh'
+[2.064s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.bash'
+[2.064s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_pid_controller/share/agv_pid_controller/package.zsh'
+[2.065s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/agv_pid_controller/share/colcon-core/packages/agv_pid_controller)
+[2.740s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: init_catalog, rotate, install_data, compile_catalog, test, build_clib, bdist, develop, update_catalog, install_lib, upload, dist_info, bdist_rpm, easy_install, build, upload_docs, bdist_egg, install_scripts, setopt, saveopts, alias, sdist, build_scripts, bdist_wheel, build_ext, register, check, install_egg_info, egg_info, bdist_dumb, extract_messages, clean, install_headers, editable_wheel, build_py, symlink_data, install
+[2.741s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: init_catalog, rotate, install_data, compile_catalog, test, build_clib, bdist, develop, update_catalog, install_lib, upload, dist_info, bdist_rpm, easy_install, build, upload_docs, bdist_egg, install_scripts, setopt, saveopts, alias, sdist, build_scripts, bdist_wheel, build_ext, register, check, install_egg_info, egg_info, bdist_dumb, extract_messages, clean, install_headers, editable_wheel, build_py, symlink_data, install
+[2.748s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: init_catalog, rotate, install_data, compile_catalog, test, build_clib, bdist, develop, update_catalog, install_lib, upload, dist_info, bdist_rpm, easy_install, build, upload_docs, bdist_egg, install_scripts, setopt, saveopts, alias, sdist, build_scripts, bdist_wheel, build_ext, register, check, install_egg_info, egg_info, bdist_dumb, extract_messages, clean, install_headers, editable_wheel, build_py, symlink_data, install
+[2.750s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: init_catalog, rotate, install_data, compile_catalog, test, build_clib, bdist, develop, update_catalog, install_lib, upload, dist_info, bdist_rpm, easy_install, build, upload_docs, bdist_egg, install_scripts, setopt, saveopts, alias, sdist, build_scripts, bdist_wheel, build_ext, register, check, install_egg_info, egg_info, bdist_dumb, extract_messages, clean, install_headers, editable_wheel, build_py, symlink_data, install
+[3.044s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --exclude-scripts, --multi-version, --find-links, --install-dir, --allow-hosts, --install-layout, --egg-path, --upgrade, --no-user-cfg, --uninstall, --prefix, --verbose, --no-deps, --site-dirs, --user, --version, --help, --optimize, --record, --always-unzip, --dry-run, --script-dir, --quiet, --index-url, --editable, --zip-ok, --build-directory, --no-find-links, --always-copy, --force-installation-into-system-dir, --local-snapshots-ok
+[3.049s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/agv_parameter_manager': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_parameter_manager/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_parameter_manager/build --no-deps symlink_data
+[3.061s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --exclude-scripts, --multi-version, --find-links, --install-dir, --allow-hosts, --install-layout, --egg-path, --upgrade, --no-user-cfg, --uninstall, --prefix, --verbose, --no-deps, --site-dirs, --user, --version, --help, --optimize, --record, --always-unzip, --dry-run, --script-dir, --quiet, --index-url, --editable, --zip-ok, --build-directory, --no-find-links, --always-copy, --force-installation-into-system-dir, --local-snapshots-ok
+[3.064s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/agv_base_interface': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_base_interface/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_base_interface/build --no-deps symlink_data
+[3.085s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --exclude-scripts, --multi-version, --find-links, --install-dir, --allow-hosts, --install-layout, --egg-path, --upgrade, --no-user-cfg, --uninstall, --prefix, --verbose, --no-deps, --site-dirs, --user, --version, --help, --optimize, --record, --always-unzip, --dry-run, --script-dir, --quiet, --index-url, --editable, --zip-ok, --build-directory, --no-find-links, --always-copy, --force-installation-into-system-dir, --local-snapshots-ok
+[3.088s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/agv_sensor_fusion': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_sensor_fusion/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_sensor_fusion/build --no-deps symlink_data
+[3.090s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --exclude-scripts, --multi-version, --find-links, --install-dir, --allow-hosts, --install-layout, --egg-path, --upgrade, --no-user-cfg, --uninstall, --prefix, --verbose, --no-deps, --site-dirs, --user, --version, --help, --optimize, --record, --always-unzip, --dry-run, --script-dir, --quiet, --index-url, --editable, --zip-ok, --build-directory, --no-find-links, --always-copy, --force-installation-into-system-dir, --local-snapshots-ok
+[3.094s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/agv_los_guidance': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_los_guidance/build --no-deps symlink_data
+[3.693s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_base_interface', 'pythonpath_develop')
+[3.693s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/build/agv_base_interface/share/agv_base_interface/hook/pythonpath_develop.ps1'
+[3.694s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/agv_base_interface' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_base_interface/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_base_interface/build --no-deps symlink_data
+[3.695s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/build/agv_base_interface/share/agv_base_interface/hook/pythonpath_develop.dsv'
+[3.695s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/build/agv_base_interface/share/agv_base_interface/hook/pythonpath_develop.sh'
+[3.696s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_base_interface' for CMake module files
+[3.696s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_base_interface' for CMake config files
+[3.697s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_base_interface/lib'
+[3.697s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_base_interface/bin'
+[3.697s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_base_interface/lib/pkgconfig/agv_base_interface.pc'
+[3.697s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages'
+[3.697s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_base_interface', 'pythonpath')
+[3.697s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/hook/pythonpath.ps1'
+[3.698s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/hook/pythonpath.dsv'
+[3.698s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/hook/pythonpath.sh'
+[3.698s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_base_interface/bin'
+[3.699s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(agv_base_interface)
+[3.699s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/package.ps1'
+[3.699s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/package.dsv'
+[3.700s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/package.sh'
+[3.700s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/package.bash'
+[3.700s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_base_interface/share/agv_base_interface/package.zsh'
+[3.701s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/agv_base_interface/share/colcon-core/packages/agv_base_interface)
+[3.702s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_parameter_manager', 'pythonpath_develop')
+[3.702s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/build/agv_parameter_manager/share/agv_parameter_manager/hook/pythonpath_develop.ps1'
+[3.703s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/agv_parameter_manager' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_parameter_manager/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_parameter_manager/build --no-deps symlink_data
+[3.703s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/build/agv_parameter_manager/share/agv_parameter_manager/hook/pythonpath_develop.dsv'
+[3.704s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/build/agv_parameter_manager/share/agv_parameter_manager/hook/pythonpath_develop.sh'
+[3.704s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_parameter_manager' for CMake module files
+[3.705s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_parameter_manager' for CMake config files
+[3.705s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_parameter_manager/lib'
+[3.705s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_parameter_manager/bin'
+[3.705s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/pkgconfig/agv_parameter_manager.pc'
+[3.705s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages'
+[3.705s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_parameter_manager', 'pythonpath')
+[3.706s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/hook/pythonpath.ps1'
+[3.706s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/hook/pythonpath.dsv'
+[3.706s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/hook/pythonpath.sh'
+[3.707s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_parameter_manager/bin'
+[3.707s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(agv_parameter_manager)
+[3.707s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/package.ps1'
+[3.708s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/package.dsv'
+[3.708s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/package.sh'
+[3.708s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/package.bash'
+[3.709s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_parameter_manager/share/agv_parameter_manager/package.zsh'
+[3.709s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/agv_parameter_manager/share/colcon-core/packages/agv_parameter_manager)
+[3.744s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_los_guidance', 'pythonpath_develop')
+[3.745s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/build/agv_los_guidance/share/agv_los_guidance/hook/pythonpath_develop.ps1'
+[3.745s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/agv_los_guidance' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_los_guidance/build --no-deps symlink_data
+[3.746s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/build/agv_los_guidance/share/agv_los_guidance/hook/pythonpath_develop.dsv'
+[3.747s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/build/agv_los_guidance/share/agv_los_guidance/hook/pythonpath_develop.sh'
+[3.747s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_los_guidance' for CMake module files
+[3.748s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_los_guidance' for CMake config files
+[3.748s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_los_guidance/lib'
+[3.748s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_los_guidance/bin'
+[3.748s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_los_guidance/lib/pkgconfig/agv_los_guidance.pc'
+[3.749s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages'
+[3.749s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_los_guidance', 'pythonpath')
+[3.749s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/hook/pythonpath.ps1'
+[3.749s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/hook/pythonpath.dsv'
+[3.749s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/hook/pythonpath.sh'
+[3.750s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_los_guidance/bin'
+[3.750s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(agv_los_guidance)
+[3.750s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/package.ps1'
+[3.751s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/package.dsv'
+[3.751s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/package.sh'
+[3.752s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/package.bash'
+[3.752s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance/package.zsh'
+[3.752s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/agv_los_guidance/share/colcon-core/packages/agv_los_guidance)
+[3.763s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_sensor_fusion', 'pythonpath_develop')
+[3.764s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/build/agv_sensor_fusion/share/agv_sensor_fusion/hook/pythonpath_develop.ps1'
+[3.764s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/agv_sensor_fusion' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_sensor_fusion/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/namtruong/xetuhanh/build/agv_sensor_fusion/build --no-deps symlink_data
+[3.765s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/build/agv_sensor_fusion/share/agv_sensor_fusion/hook/pythonpath_develop.dsv'
+[3.766s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/build/agv_sensor_fusion/share/agv_sensor_fusion/hook/pythonpath_develop.sh'
+[3.766s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_sensor_fusion' for CMake module files
+[3.767s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_sensor_fusion' for CMake config files
+[3.767s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib'
+[3.767s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_sensor_fusion/bin'
+[3.768s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib/pkgconfig/agv_sensor_fusion.pc'
+[3.768s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib/python3.12/site-packages'
+[3.768s] Level 1:colcon.colcon_core.shell:create_environment_hook('agv_sensor_fusion', 'pythonpath')
+[3.768s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/hook/pythonpath.ps1'
+[3.769s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/hook/pythonpath.dsv'
+[3.769s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/hook/pythonpath.sh'
+[3.769s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/agv_sensor_fusion/bin'
+[3.769s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(agv_sensor_fusion)
+[3.770s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/package.ps1'
+[3.770s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/package.dsv'
+[3.770s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/package.sh'
+[3.771s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/package.bash'
+[3.771s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/agv_sensor_fusion/package.zsh'
+[3.772s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/agv_sensor_fusion/share/colcon-core/packages/agv_sensor_fusion)
+[3.772s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/namtruong/xetuhanh/src/robot_description' with build type 'ament_cmake'
+[3.772s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/namtruong/xetuhanh/src/robot_description'
+[3.772s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[3.772s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[4.007s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/robot_description': AMENT_PREFIX_PATH=/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/xetuhanh/install/robot_description:/home/namtruong/xetuhanh/install/agv_pid_controller:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_ekf:/home/namtruong/turtlebot3_ws/install/turtlebot3:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_simulations:/home/namtruong/turtlebot3_ws/install/turtlebot3_bringup:/home/namtruong/turtlebot3_ws/install/turtlebot3_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_navigation2:/home/namtruong/turtlebot3_ws/install/turtlebot3_fake_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs:/home/namtruong/turtlebot3_ws/install/turtlebot3_gazebo:/home/namtruong/turtlebot3_ws/install/turtlebot3_description:/home/namtruong/turtlebot3_ws/install/turtlebot3_cartographer:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_examples:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy CMAKE_PREFIX_PATH=/home/namtruong/xetuhanh/install/agv_ekf:/home/namtruong/xetuhanh/install/robot_description:/home/namtruong/xetuhanh/install/agv_pid_controller:/home/namtruong/turtlebot3_ws/install/turtlebot3:/home/namtruong/turtlebot3_ws/install/turtlebot3_simulations:/home/namtruong/turtlebot3_ws/install/turtlebot3_bringup:/home/namtruong/turtlebot3_ws/install/turtlebot3_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_navigation2:/home/namtruong/turtlebot3_ws/install/turtlebot3_fake_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs:/home/namtruong/turtlebot3_ws/install/turtlebot3_gazebo:/home/namtruong/turtlebot3_ws/install/turtlebot3_description:/home/namtruong/turtlebot3_ws/install/turtlebot3_cartographer:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_examples:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy PYTHONPATH=/home/namtruong/xetuhanh/build/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_base_interface:/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/build/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/build/turtlebot3_example:/home/namtruong/turtlebot3_ws/install/turtlebot3_example/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake --build /home/namtruong/xetuhanh/build/robot_description -- -j16 -l16
+[4.063s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/robot_description' returned '0': AMENT_PREFIX_PATH=/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/xetuhanh/install/robot_description:/home/namtruong/xetuhanh/install/agv_pid_controller:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_ekf:/home/namtruong/turtlebot3_ws/install/turtlebot3:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_simulations:/home/namtruong/turtlebot3_ws/install/turtlebot3_bringup:/home/namtruong/turtlebot3_ws/install/turtlebot3_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_navigation2:/home/namtruong/turtlebot3_ws/install/turtlebot3_fake_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs:/home/namtruong/turtlebot3_ws/install/turtlebot3_gazebo:/home/namtruong/turtlebot3_ws/install/turtlebot3_description:/home/namtruong/turtlebot3_ws/install/turtlebot3_cartographer:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_examples:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy CMAKE_PREFIX_PATH=/home/namtruong/xetuhanh/install/agv_ekf:/home/namtruong/xetuhanh/install/robot_description:/home/namtruong/xetuhanh/install/agv_pid_controller:/home/namtruong/turtlebot3_ws/install/turtlebot3:/home/namtruong/turtlebot3_ws/install/turtlebot3_simulations:/home/namtruong/turtlebot3_ws/install/turtlebot3_bringup:/home/namtruong/turtlebot3_ws/install/turtlebot3_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_navigation2:/home/namtruong/turtlebot3_ws/install/turtlebot3_fake_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs:/home/namtruong/turtlebot3_ws/install/turtlebot3_gazebo:/home/namtruong/turtlebot3_ws/install/turtlebot3_description:/home/namtruong/turtlebot3_ws/install/turtlebot3_cartographer:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_examples:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy PYTHONPATH=/home/namtruong/xetuhanh/build/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_base_interface:/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/build/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/build/turtlebot3_example:/home/namtruong/turtlebot3_ws/install/turtlebot3_example/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake --build /home/namtruong/xetuhanh/build/robot_description -- -j16 -l16
+[4.067s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/namtruong/xetuhanh/build/robot_description': AMENT_PREFIX_PATH=/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/xetuhanh/install/robot_description:/home/namtruong/xetuhanh/install/agv_pid_controller:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_ekf:/home/namtruong/turtlebot3_ws/install/turtlebot3:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_simulations:/home/namtruong/turtlebot3_ws/install/turtlebot3_bringup:/home/namtruong/turtlebot3_ws/install/turtlebot3_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_navigation2:/home/namtruong/turtlebot3_ws/install/turtlebot3_fake_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs:/home/namtruong/turtlebot3_ws/install/turtlebot3_gazebo:/home/namtruong/turtlebot3_ws/install/turtlebot3_description:/home/namtruong/turtlebot3_ws/install/turtlebot3_cartographer:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_examples:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy CMAKE_PREFIX_PATH=/home/namtruong/xetuhanh/install/agv_ekf:/home/namtruong/xetuhanh/install/robot_description:/home/namtruong/xetuhanh/install/agv_pid_controller:/home/namtruong/turtlebot3_ws/install/turtlebot3:/home/namtruong/turtlebot3_ws/install/turtlebot3_simulations:/home/namtruong/turtlebot3_ws/install/turtlebot3_bringup:/home/namtruong/turtlebot3_ws/install/turtlebot3_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_navigation2:/home/namtruong/turtlebot3_ws/install/turtlebot3_fake_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs:/home/namtruong/turtlebot3_ws/install/turtlebot3_gazebo:/home/namtruong/turtlebot3_ws/install/turtlebot3_description:/home/namtruong/turtlebot3_ws/install/turtlebot3_cartographer:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_examples:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy PYTHONPATH=/home/namtruong/xetuhanh/build/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_base_interface:/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/build/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/build/turtlebot3_example:/home/namtruong/turtlebot3_ws/install/turtlebot3_example/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake --install /home/namtruong/xetuhanh/build/robot_description
+[4.117s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_description)
+[4.117s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description' for CMake module files
+[4.118s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/namtruong/xetuhanh/build/robot_description' returned '0': AMENT_PREFIX_PATH=/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/xetuhanh/install/robot_description:/home/namtruong/xetuhanh/install/agv_pid_controller:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_ekf:/home/namtruong/turtlebot3_ws/install/turtlebot3:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_simulations:/home/namtruong/turtlebot3_ws/install/turtlebot3_bringup:/home/namtruong/turtlebot3_ws/install/turtlebot3_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_navigation2:/home/namtruong/turtlebot3_ws/install/turtlebot3_fake_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs:/home/namtruong/turtlebot3_ws/install/turtlebot3_gazebo:/home/namtruong/turtlebot3_ws/install/turtlebot3_description:/home/namtruong/turtlebot3_ws/install/turtlebot3_cartographer:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_examples:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy CMAKE_PREFIX_PATH=/home/namtruong/xetuhanh/install/agv_ekf:/home/namtruong/xetuhanh/install/robot_description:/home/namtruong/xetuhanh/install/agv_pid_controller:/home/namtruong/turtlebot3_ws/install/turtlebot3:/home/namtruong/turtlebot3_ws/install/turtlebot3_simulations:/home/namtruong/turtlebot3_ws/install/turtlebot3_bringup:/home/namtruong/turtlebot3_ws/install/turtlebot3_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_navigation2:/home/namtruong/turtlebot3_ws/install/turtlebot3_fake_node:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs:/home/namtruong/turtlebot3_ws/install/turtlebot3_gazebo:/home/namtruong/turtlebot3_ws/install/turtlebot3_description:/home/namtruong/turtlebot3_ws/install/turtlebot3_cartographer:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_examples:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/namtruong/xetuhanh/install/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_base_interface:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_example:/opt/ros/jazzy PYTHONPATH=/home/namtruong/xetuhanh/build/agv_sensor_fusion:/home/namtruong/xetuhanh/install/agv_sensor_fusion/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_base_interface:/home/namtruong/xetuhanh/install/agv_base_interface/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_parameter_manager:/home/namtruong/xetuhanh/install/agv_parameter_manager/lib/python3.12/site-packages:/home/namtruong/xetuhanh/build/agv_los_guidance:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/build/turtlebot3_teleop:/home/namtruong/turtlebot3_ws/install/turtlebot3_teleop/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/build/turtlebot3_example:/home/namtruong/turtlebot3_ws/install/turtlebot3_example/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/turtlebot3_msgs/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk_custom_interfaces/lib/python3.12/site-packages:/home/namtruong/turtlebot3_ws/install/dynamixel_sdk/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake --install /home/namtruong/xetuhanh/build/robot_description
+[4.119s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description' for CMake config files
+[4.119s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_description', 'cmake_prefix_path')
+[4.119s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/hook/cmake_prefix_path.ps1'
+[4.120s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/hook/cmake_prefix_path.dsv'
+[4.120s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/hook/cmake_prefix_path.sh'
+[4.121s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/lib'
+[4.121s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/bin'
+[4.121s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/lib/pkgconfig/robot_description.pc'
+[4.121s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/lib/python3.12/site-packages'
+[4.121s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/bin'
+[4.121s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.ps1'
+[4.122s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.dsv'
+[4.122s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.sh'
+[4.122s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.bash'
+[4.123s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.zsh'
+[4.123s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/robot_description/share/colcon-core/packages/robot_description)
+[4.123s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_description)
+[4.124s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description' for CMake module files
+[4.124s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description' for CMake config files
+[4.124s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_description', 'cmake_prefix_path')
+[4.124s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/hook/cmake_prefix_path.ps1'
+[4.125s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/hook/cmake_prefix_path.dsv'
+[4.125s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/hook/cmake_prefix_path.sh'
+[4.126s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/lib'
+[4.126s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/bin'
+[4.126s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/lib/pkgconfig/robot_description.pc'
+[4.126s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/lib/python3.12/site-packages'
+[4.126s] Level 1:colcon.colcon_core.environment:checking '/home/namtruong/xetuhanh/install/robot_description/bin'
+[4.126s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.ps1'
+[4.127s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.dsv'
+[4.127s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.sh'
+[4.128s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.bash'
+[4.128s] INFO:colcon.colcon_core.shell:Creating package script '/home/namtruong/xetuhanh/install/robot_description/share/robot_description/package.zsh'
+[4.128s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/namtruong/xetuhanh/install/robot_description/share/colcon-core/packages/robot_description)
+[4.129s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[4.129s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[4.129s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[4.129s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[4.184s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.notify_send': Could not find 'notify-send'
+[4.184s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[4.184s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[4.184s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[4.188s] DEBUG:colcon.colcon_notification.desktop_notification.notify2:Failed to initialize notify2: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files
+[4.188s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[4.189s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/namtruong/xetuhanh/install/local_setup.ps1'
+[4.190s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/namtruong/xetuhanh/install/_local_setup_util_ps1.py'
+[4.191s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/namtruong/xetuhanh/install/setup.ps1'
+[4.193s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/namtruong/xetuhanh/install/local_setup.sh'
+[4.194s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/namtruong/xetuhanh/install/_local_setup_util_sh.py'
+[4.195s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/namtruong/xetuhanh/install/setup.sh'
+[4.197s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/namtruong/xetuhanh/install/local_setup.bash'
+[4.198s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/namtruong/xetuhanh/install/setup.bash'
+[4.200s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/namtruong/xetuhanh/install/local_setup.zsh'
+[4.201s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/namtruong/xetuhanh/install/setup.zsh'
