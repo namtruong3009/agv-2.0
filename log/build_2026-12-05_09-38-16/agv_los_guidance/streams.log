@@ -1,0 +1,39 @@
+[1.575s] Invoking command in '/home/namtruong/xetuhanh/build/agv_los_guidance': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/namtruong/xetuhanh/build/agv_los_guidance/build
+[1.827s] running develop
+[2.006s] Removing /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv-los-guidance.egg-link (link to .)
+[2.038s] Invoked command in '/home/namtruong/xetuhanh/build/agv_los_guidance' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/namtruong/xetuhanh/build/agv_los_guidance/build
+[2.040s] Invoking command in '/home/namtruong/xetuhanh/src/agv_los_guidance': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/agv_los_guidance build --build-base /home/namtruong/xetuhanh/build/agv_los_guidance/build install --record /home/namtruong/xetuhanh/build/agv_los_guidance/install.log --install-scripts $base/lib/agv_los_guidance --single-version-externally-managed install_data --force
+[2.300s] running egg_info
+[2.317s] writing ../../build/agv_los_guidance/agv_los_guidance.egg-info/PKG-INFO
+[2.317s] writing dependency_links to ../../build/agv_los_guidance/agv_los_guidance.egg-info/dependency_links.txt
+[2.317s] writing entry points to ../../build/agv_los_guidance/agv_los_guidance.egg-info/entry_points.txt
+[2.318s] writing requirements to ../../build/agv_los_guidance/agv_los_guidance.egg-info/requires.txt
+[2.318s] writing top-level names to ../../build/agv_los_guidance/agv_los_guidance.egg-info/top_level.txt
+[2.350s] reading manifest file '../../build/agv_los_guidance/agv_los_guidance.egg-info/SOURCES.txt'
+[2.351s] writing manifest file '../../build/agv_los_guidance/agv_los_guidance.egg-info/SOURCES.txt'
+[2.351s] running build
+[2.351s] running build_py
+[2.351s] creating /home/namtruong/xetuhanh/build/agv_los_guidance/build
+[2.352s] creating /home/namtruong/xetuhanh/build/agv_los_guidance/build/lib
+[2.352s] creating /home/namtruong/xetuhanh/build/agv_los_guidance/build/lib/agv_los_guidance
+[2.352s] copying agv_los_guidance/los_node.py -> /home/namtruong/xetuhanh/build/agv_los_guidance/build/lib/agv_los_guidance
+[2.353s] copying agv_los_guidance/los_core.py -> /home/namtruong/xetuhanh/build/agv_los_guidance/build/lib/agv_los_guidance
+[2.353s] copying agv_los_guidance/__init__.py -> /home/namtruong/xetuhanh/build/agv_los_guidance/build/lib/agv_los_guidance
+[2.353s] running install
+[2.361s] running install_lib
+[2.386s] creating /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv_los_guidance
+[2.387s] copying /home/namtruong/xetuhanh/build/agv_los_guidance/build/lib/agv_los_guidance/los_node.py -> /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv_los_guidance
+[2.387s] copying /home/namtruong/xetuhanh/build/agv_los_guidance/build/lib/agv_los_guidance/los_core.py -> /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv_los_guidance
+[2.388s] copying /home/namtruong/xetuhanh/build/agv_los_guidance/build/lib/agv_los_guidance/__init__.py -> /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv_los_guidance
+[2.388s] byte-compiling /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv_los_guidance/los_node.py to los_node.cpython-312.pyc
+[2.391s] byte-compiling /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv_los_guidance/los_core.py to los_core.cpython-312.pyc
+[2.393s] byte-compiling /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv_los_guidance/__init__.py to __init__.cpython-312.pyc
+[2.393s] running install_data
+[2.394s] copying resource/agv_los_guidance -> /home/namtruong/xetuhanh/install/agv_los_guidance/share/ament_index/resource_index/packages
+[2.394s] copying package.xml -> /home/namtruong/xetuhanh/install/agv_los_guidance/share/agv_los_guidance
+[2.394s] running install_egg_info
+[2.412s] Copying ../../build/agv_los_guidance/agv_los_guidance.egg-info to /home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages/agv_los_guidance-0.0.0-py3.12.egg-info
+[2.414s] running install_scripts
+[2.529s] Installing los_node script to /home/namtruong/xetuhanh/install/agv_los_guidance/lib/agv_los_guidance
+[2.529s] writing list of installed files to '/home/namtruong/xetuhanh/build/agv_los_guidance/install.log'
+[2.554s] Invoked command in '/home/namtruong/xetuhanh/src/agv_los_guidance' returned '0': PYTHONPATH=/home/namtruong/xetuhanh/build/agv_los_guidance/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/namtruong/xetuhanh/install/agv_los_guidance/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/agv_los_guidance build --build-base /home/namtruong/xetuhanh/build/agv_los_guidance/build install --record /home/namtruong/xetuhanh/build/agv_los_guidance/install.log --install-scripts $base/lib/agv_los_guidance --single-version-externally-managed install_data --force

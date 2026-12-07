@@ -15,7 +15,7 @@ class WheelOdometryNode(Node):
         super().__init__('wheel_odometry_node')
         self.declare_parameter('odom_vx_std', 0.03)
         self.declare_parameter('odom_vy_std', 0.01)
-        self.declare_parameter('odom_wz_std', 0.05)
+        self.declare_parameter('odom_wz_std', 0.015)
         self.declare_parameter('publish_rate', 50.0)
         self.add_on_set_parameters_callback(
             self.validate_parameters

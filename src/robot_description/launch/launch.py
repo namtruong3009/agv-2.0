@@ -21,12 +21,27 @@ def generate_launch_description():
     slam_config = os.path.join(pkg_share, 'config', 'slam.yaml')
     nav2_config = os.path.join(pkg_share, 'config', 'nav2_params.yaml')
     mapping = LaunchConfiguration('mapping')
+    start_navigation = LaunchConfiguration('start_navigation')
+    map_file = LaunchConfiguration('map_file')
 
     declare_mapping = DeclareLaunchArgument(
         'mapping',
         default_value='true',
         description='True: Mapping | False: Localization + Nav2'
     )
+    declare_start_navigation = DeclareLaunchArgument(
+        'start_navigation',
+        default_value='true',
+        description='Start SLAM and navigation stack'
+        )
+
+    declare_map_file = DeclareLaunchArgument(
+        'map_file',
+        default_value=os.path.expanduser(
+            '~/xetuhanh/maps/agv_map_v2'
+        ),
+        description='Selected SLAM pose graph'
+        )
 
     with open(urdf_file, 'r') as infp:
         robot_description_content = infp.read()
@@ -113,59 +128,21 @@ def generate_launch_description():
             ('/set_pose', '/set_pose_global')
         ]
     )
-
-        # 6. SLAM Toolbox - Mapping
-    slam_mapping_cmd = IncludeLaunchDescription(
+    navigation_mode_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
-                slam_toolbox_dir,
-                'launch',
-                'online_async_launch.py'
-            )
-        ),
-        condition=IfCondition(mapping),
-        launch_arguments={
-            'use_sim_time': 'true',
-            'slam_params_file': slam_config
-        }.items()
-    )
-
-    # 6. SLAM Toolbox - Localization
-    slam_localization_cmd = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(
-                slam_toolbox_dir,
-                'launch',
-                'localization_launch.py'
-            )
-        ),
-        condition=UnlessCondition(mapping),
-        launch_arguments={
-            'use_sim_time': 'true',
-            'slam_params_file': os.path.join(
                 pkg_share,
-                'config',
-                'slam_localization.yaml'
-            )
-        }.items()
-    )
-
-        # 7. Navigation2
-    nav2_cmd = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(
-                nav2_bringup_dir,
                 'launch',
-                'navigation_launch.py'
+                'navigation_mode.launch.py'
             )
         ),
-        condition=UnlessCondition(mapping),
+        condition=IfCondition(start_navigation),
         launch_arguments={
-            'use_sim_time': 'true',
-            'params_file': nav2_config
+            'mapping': mapping,
+            'map_file': map_file,
+            'use_sim_time': 'true'
         }.items()
     )
-
     # 8. Encoder Simulator
     encoder_sim_node = Node(
         package='agv_base_interface',
@@ -236,6 +213,8 @@ def generate_launch_description():
     ld = LaunchDescription()
 
     ld.add_action(declare_mapping)
+    ld.add_action(declare_start_navigation)
+    ld.add_action(declare_map_file)
     ld.add_action(set_env_vars_resources)
     ld.add_action(gazebo_partition)
 
@@ -255,11 +234,7 @@ def generate_launch_description():
     ld.add_action(ekf_node)
     ld.add_action(ekf_global_node)
 
-    # SLAM
-    ld.add_action(slam_mapping_cmd)
-    ld.add_action(slam_localization_cmd)
-
-    # Navigation2
-    ld.add_action(nav2_cmd)
+    # SLAM and Navigation2
+    ld.add_action(navigation_mode_cmd)
 
     return ld

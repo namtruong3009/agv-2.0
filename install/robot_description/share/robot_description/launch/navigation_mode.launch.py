@@ -1,0 +1,1 @@
+/home/namtruong/xetuhanh/src/robot_description/launch/navigation_mode.launch.py

@@ -9,19 +9,28 @@ find_package(ament_cmake REQUIRED)
 find_package(robot_state_publisher REQUIRED)
 find_package(xacro REQUIRED)
 
-# Cài đặt các thư mục tài nguyên để ROS 2 nhận diện được
 install(
-  DIRECTORY urdf launch meshes rviz
+  DIRECTORY
+    urdf
+    launch
+    meshes
+    rviz
+    config
   DESTINATION share/${PROJECT_NAME}
 )
-install(
-  DIRECTORY urdf launch meshes rviz config
-  DESTINATION share/${PROJECT_NAME}
-)
+
 install(
   PROGRAMS
     scripts/keyboard_direct.py
     scripts/web_dashboard.py
   DESTINATION lib/${PROJECT_NAME}
 )
+
+install(
+  FILES
+    scripts/map_manager.py
+    scripts/agv_control_manager.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()

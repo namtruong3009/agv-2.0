@@ -3,6 +3,7 @@ import math
 import json
 import time
 import threading
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import rclpy
@@ -12,6 +13,8 @@ from nav_msgs.msg import Odometry, Path
 from geometry_msgs.msg import Twist, PoseStamped, PoseWithCovarianceStamped
 from sensor_msgs.msg import Imu
 from tf2_ros import Buffer, TransformListener
+from map_manager import MapManager
+from agv_control_manager import AGVControlManager
 
 TYPE_MAP = {
     'nav_msgs/msg/Odometry': Odometry,
@@ -86,6 +89,7 @@ HTML_PAGE = """<!DOCTYPE html>
     <button class="tab-btn" onclick="switchTab('tab_ekf', this)">2. Bộ lọc EKF (5 Đồ thị So sánh)</button>
     <button class="tab-btn" onclick="switchTab('tab_slam', this)">3. SLAM & Quy hoạch A* (Quỹ đạo 2D)</button>
     <button class="tab-btn" onclick="switchTab('tab_custom', this)">4. Tự chọn Topic bất kỳ</button>
+    <button class="tab-btn" onclick="switchTab('tab_maps', this); refreshMaps()">5. Quản lý bản đồ</button>
   </div>
 
   <!-- ================= TAB 1: PID CONTROLLER ================= -->
@@ -315,6 +319,35 @@ HTML_PAGE = """<!DOCTYPE html>
       <h3><span>Đồ thị So sánh Tùy chọn</span></h3>
       <div class="legend" id="leg_custom"></div>
       <canvas id="c_custom"></canvas>
+    </div>
+  </div>
+
+  <!-- ================= TAB 5: MAP MANAGER ================= -->
+  <div id="tab_maps" class="tab-panel">
+    <div class="control-bar">
+      <strong style="color:#f9e2af;">SLAM Map Manager</strong>
+      <span id="mapMode">Chưa kiểm tra SLAM</span>
+      <button class="btn" onclick="refreshMaps()">↻ Làm mới</button>
+    </div>
+    <div class="grid">
+      <div class="card" style="height:auto; min-height:190px; gap:12px;">
+        <h3>Lưu Pose Graph</h3>
+        <label for="mapName">Tên bản đồ mới (chữ không dấu, số, _ hoặc -)</label>
+        <input id="mapName" maxlength="64" placeholder="map_demo" style="padding:8px; background:#313244; color:#cdd6f4; border:1px solid #45475a; border-radius:6px;">
+        <button id="saveMapBtn" class="btn" onclick="saveMap()" disabled>Lưu bản đồ</button>
+        <small>Chỉ lưu trong chế độ Mapping. Dừng robot trước khi lưu. Không ghi đè bản đồ đã tồn tại.</small>
+        <div id="mapStatus" role="status" style="white-space:pre-wrap; overflow-wrap:anywhere; color:#f9e2af;"></div>
+      </div>
+      <div class="card" style="height:auto; min-height:190px; gap:12px;">
+        <h3>Bản đồ đã lưu</h3>
+        <div id="mapsDirectory" style="font-size:12px; overflow-wrap:anywhere;"></div>
+        <select id="savedMaps" onchange="showSelectedMap()"></select>
+        <div id="mapSelected" style="font-family:monospace; font-size:12px; overflow-wrap:anywhere;"></div>
+        <button id="loadMapBtn" class="btn" onclick="switchAgvMode('localization')" disabled>Nạp map &amp; chuyển tự hành</button>
+        <button id="newMapBtn" class="btn" style="background:#89b4fa;" onclick="switchAgvMode('mapping')" disabled>Quét bản đồ mới</button>
+        <div id="managerStatus" style="font-size:12px; white-space:pre-wrap; overflow-wrap:anywhere;"></div>
+        <small>Chỉ thử trong Gazebo. Hủy goal, dừng xe, nhả phím và đóng teleop trước khi chuyển. Kiểm tra vị trí trên RViz trước khi gửi goal mới.</small>
+      </div>
     </div>
   </div>
 
@@ -855,8 +888,125 @@ HTML_PAGE = """<!DOCTYPE html>
     a.click();
   }
 
+  let savedMapEntries = [];
+  let mapBusy = false;
+  let mapModeValue = '';
+  let mapRefreshBusy = false;
+  let modeSwitchAllowed = false;
+  let managerBusy = false;
+
+  function updateMapSaveButton() {
+    const busy = mapBusy || mapRefreshBusy || managerBusy;
+    document.getElementById('saveMapBtn').disabled = busy || mapModeValue !== 'mapping';
+    document.getElementById('newMapBtn').disabled = busy || !modeSwitchAllowed;
+    document.getElementById('loadMapBtn').disabled = busy || !modeSwitchAllowed || !document.getElementById('savedMaps').value;
+  }
+
+  function showSelectedMap() {
+    const name = document.getElementById('savedMaps').value;
+    const item = savedMapEntries.find(m => m.name === name);
+    document.getElementById('mapSelected').textContent = item ? item.path : 'Chưa có bản đồ hợp lệ.';
+    updateMapSaveButton();
+  }
+
+  async function refreshMaps() {
+    if (mapRefreshBusy) return;
+    mapRefreshBusy = true;
+    updateMapSaveButton();
+    try {
+      const response = await fetch('/api/maps', {cache: 'no-store'});
+      const d = await response.json();
+      if (!response.ok || !d.ok) throw new Error(d.message || 'Không đọc được danh sách map');
+      mapModeValue = d.mode || '';
+      const manager = d.manager || {};
+      modeSwitchAllowed = !!manager.enabled && !manager.external;
+      managerBusy = !!manager.busy;
+      document.getElementById('managerStatus').textContent = manager.message || '';
+      document.getElementById('mapMode').textContent = 'SLAM: ' + (d.mode || 'Không xác định') + (d.active_map ? ' | Map: ' + d.active_map : '');
+      document.getElementById('mapsDirectory').textContent = d.directory;
+      const select = document.getElementById('savedMaps');
+      const previous = select.value;
+      savedMapEntries = d.maps;
+      select.replaceChildren();
+      for (const m of d.maps) {
+        const option = document.createElement('option');
+        option.value = m.name;
+        option.textContent = m.name;
+        select.appendChild(option);
+      }
+      if (d.maps.some(m => m.name === previous)) select.value = previous;
+      showSelectedMap();
+    } catch (e) {
+      mapModeValue = '';
+      modeSwitchAllowed = false;
+      document.getElementById('mapMode').textContent = 'Không đọc được trạng thái SLAM';
+      document.getElementById('mapStatus').textContent = e.message;
+    } finally {
+      mapRefreshBusy = false;
+      updateMapSaveButton();
+    }
+  }
+
+  async function saveMap() {
+    if (mapBusy || mapModeValue !== 'mapping') return;
+    const name = document.getElementById('mapName').value.trim();
+    const status = document.getElementById('mapStatus');
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(name)) {
+      status.textContent = 'Tên map không hợp lệ.';
+      return;
+    }
+    mapBusy = true;
+    updateMapSaveButton();
+    status.textContent = 'Đang lưu Pose Graph...';
+    try {
+      const response = await fetch('/api/map/save', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({name})
+      });
+      const d = await response.json();
+      if (!response.ok || !d.ok) throw new Error(d.message || 'Lưu map thất bại');
+      status.textContent = d.message;
+      await refreshMaps();
+      document.getElementById('savedMaps').value = name;
+      showSelectedMap();
+    } catch (e) {
+      status.textContent = e.message;
+    } finally {
+      mapBusy = false;
+      updateMapSaveButton();
+    }
+  }
+
+  async function switchAgvMode(mode) {
+    if (mapBusy || managerBusy || !modeSwitchAllowed) return;
+    const name = document.getElementById('savedMaps').value;
+    if (mode === 'localization' && !name) return;
+    const message = mode === 'mapping' ? 'Quét map mới? Hãy lưu map hiện tại nếu cần.' : 'Nạp map ' + name + '?';
+    if (!confirm(message + '\\nChỉ tiếp tục khi đã hủy goal, dừng xe và đóng teleop.')) return;
+    mapBusy = true;
+    updateMapSaveButton();
+    const status = document.getElementById('mapStatus');
+    status.textContent = 'Đang chuyển chế độ. Không điều khiển xe...';
+    try {
+      const res = await fetch('/api/mode', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({mode, name})
+      });
+      const d = await res.json();
+      if (!res.ok || !d.ok) throw new Error(d.message || 'Không chuyển được chế độ');
+      status.textContent = d.message;
+    } catch (e) {
+      status.textContent = e.message;
+    } finally {
+      mapBusy = false;
+      await refreshMaps();
+      updateMapSaveButton();
+    }
+  }
+
   refreshTopics();
   setInterval(refreshTopics, 3000);
+  setInterval(() => { if (activeTab === 'tab_maps' && !mapBusy) refreshMaps(); }, 3000);
   setInterval(loop, 100);
 </script>
 </body>
@@ -879,6 +1029,9 @@ class WebTelemetryNode(Node):
     def __init__(self):
         super().__init__('web_telemetry_node')
         self.start_time = time.time()
+        self.operation_lock = threading.Lock()
+        self.map_manager = MapManager(self, self.operation_lock)
+        self.control_manager = AGVControlManager(self, self.map_manager, self.operation_lock)
         self.subscribed_topics = {}
         self.subscribed_paths = {}
         self.topic_values = {}
@@ -1057,9 +1210,9 @@ class WebTelemetryNode(Node):
 ros_node = None
 
 class DashboardHandler(BaseHTTPRequestHandler):
-    def _send_bytes(self, content_type, data_bytes):
+    def _send_bytes(self, content_type, data_bytes, status=200):
         try:
-            self.send_response(200)
+            self.send_response(status)
             self.send_header('Content-type', content_type)
             self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
             self.end_headers()
@@ -1067,8 +1220,52 @@ class DashboardHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
 
+    def _send_json(self, payload, status=200):
+        self._send_bytes('application/json; charset=utf-8', json.dumps(payload, ensure_ascii=False).encode('utf-8'), status)
+
+    def do_POST(self):
+        if self.path not in ('/api/map/save', '/api/mode'):
+            self._send_json({'ok': False, 'message': 'API không tồn tại.'}, 404)
+            return
+        # Block cross-origin browser requests. This is not authentication.
+        origin = self.headers.get('Origin')
+        if origin != 'http://' + self.headers.get('Host', ''):
+            self._send_json({'ok': False, 'message': 'Yêu cầu không cùng nguồn.'}, 403)
+            return
+        if self.headers.get_content_type() != 'application/json':
+            self._send_json({'ok': False, 'message': 'Yêu cầu JSON.'}, 415)
+            return
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if not 0 < size <= 4096:
+                raise ValueError('Kích thước yêu cầu không hợp lệ.')
+            body = json.loads(self.rfile.read(size))
+            if not isinstance(body, dict):
+                raise ValueError('Dữ liệu không hợp lệ.')
+            if self.path == '/api/map/save':
+                self._send_json(ros_node.map_manager.save_pose_graph(body.get('name')))
+            else:
+                self._send_json(ros_node.control_manager.switch_mode(body.get('mode'), body.get('name')))
+        except ValueError as e:
+            self._send_json({'ok': False, 'message': str(e)}, 400)
+        except TimeoutError as e:
+            self._send_json({'ok': False, 'message': str(e)}, 504)
+        except RuntimeError as e:
+            self._send_json({'ok': False, 'message': str(e)}, 409)
+        except Exception as e:
+            ros_node.get_logger().error(f'Map/mode error: {e}')
+            self._send_json({'ok': False, 'message': 'Lỗi xử lý map/chế độ trên máy ROS2.'}, 500)
+
     def do_GET(self):
-        if self.path == '/api/data':
+        if self.path == '/api/maps':
+            try:
+                payload = ros_node.map_manager.list_saved_maps()
+                payload['manager'] = ros_node.control_manager.status()
+                self._send_json(payload)
+            except Exception as e:
+                ros_node.get_logger().error(f'Map list error: {e}')
+                self._send_json({'ok': False, 'message': 'Không đọc được thư mục maps.'}, 500)
+        elif self.path == '/api/data':
             now = time.time()
             payload = {
                 'time': now - ros_node.start_time,
@@ -1100,7 +1297,7 @@ def main():
     rclpy.init()
     ros_node = WebTelemetryNode()
 
-    server = ThreadingHTTPServer(('0.0.0.0', 8080), DashboardHandler)
+    server = ThreadingHTTPServer((os.environ.get('AGV_DASHBOARD_BIND', '127.0.0.1'), 8080), DashboardHandler)
     server.daemon_threads = True
     server_thread = threading.Thread(target=server.serve_forever, daemon=True)
     server_thread.start()
@@ -1115,9 +1312,12 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        server.shutdown()
         server.server_close()
+        ros_node.control_manager.close()
         ros_node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 if __name__ == '__main__':
     main()

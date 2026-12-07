@@ -1,2 +1,0 @@
-[console_scripts]
-los_node = agv_los_guidance.los_node:main
