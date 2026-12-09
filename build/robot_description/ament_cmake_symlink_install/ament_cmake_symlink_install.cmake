@@ -321,8 +321,8 @@ ament_cmake_symlink_install_directory("/home/namtruong/xetuhanh/src/robot_descri
 # install(PROGRAMS "scripts/keyboard_direct.py" "scripts/web_dashboard.py" "DESTINATION" "lib/robot_description")
 ament_cmake_symlink_install_programs("/home/namtruong/xetuhanh/src/robot_description" PROGRAMS "scripts/keyboard_direct.py" "scripts/web_dashboard.py" "DESTINATION" "lib/robot_description")
 
-# install(FILES "scripts/map_manager.py" "scripts/agv_control_manager.py" "DESTINATION" "lib/robot_description")
-ament_cmake_symlink_install_files("/home/namtruong/xetuhanh/src/robot_description" FILES "scripts/map_manager.py" "scripts/agv_control_manager.py" "DESTINATION" "lib/robot_description")
+# install(FILES "scripts/map_manager.py" "scripts/agv_control_manager.py" "scripts/amcl_helper.py" "DESTINATION" "lib/robot_description")
+ament_cmake_symlink_install_files("/home/namtruong/xetuhanh/src/robot_description" FILES "scripts/map_manager.py" "scripts/agv_control_manager.py" "scripts/amcl_helper.py" "DESTINATION" "lib/robot_description")
 
 # install(FILES "/home/namtruong/xetuhanh/build/robot_description/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/robot_description" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 ament_cmake_symlink_install_files("/home/namtruong/xetuhanh/src/robot_description" FILES "/home/namtruong/xetuhanh/build/robot_description/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/robot_description" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")

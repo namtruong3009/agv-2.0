@@ -22,6 +22,7 @@
 /home/namtruong/xetuhanh/install/robot_description/lib/robot_description/web_dashboard.py
 /home/namtruong/xetuhanh/install/robot_description/lib/robot_description/map_manager.py
 /home/namtruong/xetuhanh/install/robot_description/lib/robot_description/agv_control_manager.py
+/home/namtruong/xetuhanh/install/robot_description/lib/robot_description/amcl_helper.py
 /home/namtruong/xetuhanh/install/robot_description/share/ament_index/resource_index/package_run_dependencies/robot_description
 /home/namtruong/xetuhanh/install/robot_description/share/ament_index/resource_index/parent_prefix_path/robot_description
 /home/namtruong/xetuhanh/install/robot_description/share/robot_description/environment/ament_prefix_path.sh

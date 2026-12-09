@@ -4,17 +4,20 @@ import json
 import time
 import threading
 import os
+import base64
+from urllib.parse import urlsplit, parse_qs
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
-from nav_msgs.msg import Odometry, Path
+from rclpy.qos import qos_profile_sensor_data, QoSProfile, DurabilityPolicy, ReliabilityPolicy
+from nav_msgs.msg import Odometry, Path, OccupancyGrid
 from geometry_msgs.msg import Twist, PoseStamped, PoseWithCovarianceStamped
-from sensor_msgs.msg import Imu
+from sensor_msgs.msg import Imu, LaserScan
 from tf2_ros import Buffer, TransformListener
 from map_manager import MapManager
 from agv_control_manager import AGVControlManager
+from amcl_helper import AMCLHelper
 
 TYPE_MAP = {
     'nav_msgs/msg/Odometry': Odometry,
@@ -51,6 +54,14 @@ HTML_PAGE = """<!DOCTYPE html>
     .btn { background: #a6e3a1; color: #11111b; border: none; font-weight: bold; cursor: pointer; }
     .btn-clear { background: #f38ba8; color: #11111b; border: none; font-weight: bold; cursor: pointer; }
 
+    .manual-pad { display:grid; grid-template-columns:repeat(3,64px); gap:6px; align-items:center; flex-shrink:0; }
+    .manual-pad button { min-height:50px; font-weight:bold; font-size:15px; touch-action:none; user-select:none; cursor:pointer; }
+    .manual-pad button small { display:block; font-size:10px; font-weight:normal; }
+    .manual-pad button:disabled { opacity:.45; cursor:not-allowed; }
+    .manual-pad button.manual-pressed { background:#89b4fa; color:#11111b; border-color:#89b4fa; }
+    .manual-pad .manual-space { grid-column:1 / -1; min-height:32px; font-size:12px; background:#f38ba8; color:#11111b; }
+    .manual-details { display:flex; flex-direction:column; gap:8px; flex:1; min-width:240px; }
+    .manual-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
     .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
     .kpi { background: #1e1e2e; padding: 9px 12px; border-radius: 8px; border-left: 4px solid #89b4fa; font-family: monospace; font-size: 12.5px; }
     .kpi-title { color: #a6adc8; font-size: 11px; margin-bottom: 3px; font-family: sans-serif; }
@@ -90,9 +101,10 @@ HTML_PAGE = """<!DOCTYPE html>
     <button class="tab-btn" onclick="switchTab('tab_slam', this)">3. SLAM & Quy hoạch A* (Quỹ đạo 2D)</button>
     <button class="tab-btn" onclick="switchTab('tab_custom', this)">4. Tự chọn Topic bất kỳ</button>
     <button class="tab-btn" onclick="switchTab('tab_maps', this); refreshMaps()">5. Quản lý bản đồ</button>
+    <button class="tab-btn" onclick="switchTab('tab_live', this); refreshLive()">6. Bản đồ trực tiếp</button>
   </div>
 
-  <!-- ================= TAB 1: PID CONTROLLER ================= -->
+  <!-- ================= TAB 1: BỘ ĐIỀU KHIỂN PID ================= -->
   <div id="tab_pid" class="tab-panel active">
     <div class="control-bar">
       <strong style="color:#f9e2af;">Cấu hình kênh đo PID:</strong>
@@ -152,7 +164,7 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- ================= TAB 2: EKF LOCALIZATION (5 PLOTS) ================= -->
+  <!-- ================= TAB 2: ĐỊNH VỊ EKF (5 ĐỒ THỊ) ================= -->
   <div id="tab_ekf" class="tab-panel">
     <div class="control-bar">
       <strong style="color:#f9e2af;">Cấu hình các Topic đầu vào/đầu ra EKF:</strong>
@@ -231,7 +243,7 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- ================= TAB 3: SLAM & A* ================= -->
+  <!-- ================= TAB 3: SLAM VÀ A* ================= -->
   <div id="tab_slam" class="tab-panel">
     <div class="control-bar">
       <strong style="color:#f9e2af;">Cấu hình Topic SLAM & Quy hoạch A*:</strong>
@@ -297,7 +309,7 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- ================= TAB 4: CUSTOM PLOTTER ================= -->
+  <!-- ================= TAB 4: ĐỒ THỊ TÙY CHỈNH ================= -->
   <div id="tab_custom" class="tab-panel">
     <div class="control-bar">
       <strong style="color:#f9e2af;">+ Ghép thêm đường vào đồ thị tùy chọn:</strong>
@@ -322,7 +334,7 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- ================= TAB 5: MAP MANAGER ================= -->
+  <!-- ================= TAB 5: QUẢN LÝ BẢN ĐỒ ================= -->
   <div id="tab_maps" class="tab-panel">
     <div class="control-bar">
       <strong style="color:#f9e2af;">SLAM Map Manager</strong>
@@ -349,6 +361,67 @@ HTML_PAGE = """<!DOCTYPE html>
         <small>Chỉ thử trong Gazebo. Hủy goal, dừng xe, nhả phím và đóng teleop trước khi chuyển. Kiểm tra vị trí trên RViz trước khi gửi goal mới.</small>
       </div>
     </div>
+  </div>
+
+  <div id="tab_live" class="tab-panel">
+    <div class="control-bar">
+      <strong style="color:#f9e2af;">Bản đồ SLAM trực tiếp</strong>
+      <label><input type="checkbox" id="liveScan" checked onchange="drawLive()"> LiDAR</label>
+      <label><input type="checkbox" id="livePath" checked onchange="drawLive()"> Path A*</label>
+      <label><input type="checkbox" id="liveRobot" checked onchange="drawLive()"> AGV</label>
+      <button onclick="liveZoom=Math.min(8,liveZoom*1.25);drawLive()">+</button>
+      <button onclick="liveZoom=Math.max(1,liveZoom/1.25);drawLive()">−</button>
+      <button onclick="liveZoom=1;drawLive()">Vừa khung</button>
+      <label><input type="checkbox" id="liveFollow" onchange="drawLive()"> Theo xe</label>
+      <span id="liveInfo" style="color:#a6adc8;">Chờ /map</span>
+    </div>
+    <div class="control-bar" style="align-items:center;">
+      <div class="manual-pad" aria-label="Bảng điều khiển WASD">
+        <span></span><button type="button" data-manual-key="w" disabled aria-label="Tiến">↑ W<small>Tiến</small></button><span></span>
+        <button type="button" data-manual-key="a" disabled aria-label="Quay trái">← A<small>Trái</small></button>
+        <button type="button" data-manual-key="s" disabled aria-label="Lùi">↓ S<small>Lùi</small></button>
+        <button type="button" data-manual-key="d" disabled aria-label="Quay phải">→ D<small>Phải</small></button>
+        <button type="button" class="manual-space" id="manualPadStop" onclick="stopManual()" disabled>■ SPACE – NGẮT</button>
+      </div>
+      <div class="manual-details">
+        <strong style="color:#f9e2af;">Điều khiển tay · Mapping (Gazebo)</strong>
+        <div class="manual-actions">
+          <button class="btn" id="manualArm" onclick="armManual()">Bật WASD</button>
+          <button class="btn-clear" id="manualStop" onclick="stopManual()" disabled>Ngắt điều khiển tay</button>
+        </div>
+        <span>Giữ nút chuột hoặc phím WASD để chạy; nhả ra để dừng. Space: ngắt phiên.</span>
+        <span id="manualStatus" role="status">Chưa bật.</span>
+        <small style="color:#f9e2af;">Chỉ mô phỏng Mapping; không có Collision Monitor. Không chạy keyboard_direct.py đồng thời.</small>
+      </div>
+    </div>
+    <div class="card" style="height: min(72vh, 760px); min-height:360px;">
+      <h3>OccupancyGrid · hệ tọa độ map</h3>
+      <div class="legend"><span>Trắng: trống</span><span>Đen: vật cản</span><span>Xám: chưa biết</span><span style="color:#f38ba8;">● LiDAR</span><span style="color:#a6e3a1;">━ Path A*</span><span style="color:#89b4fa;">▲ AGV</span></div>
+      <canvas id="liveCanvas" style="min-height:0; flex:1; width:100%; touch-action:none; cursor:crosshair;"></canvas>
+      <div id="liveStatus" role="status" style="padding-top:6px;font-size:12px;color:#a6adc8;">Chờ dữ liệu ROS2.</div>
+    </div>
+    <div class="control-bar" style="margin-top:10px;">
+      <strong style="color:#f9e2af;">Điều hướng (Gazebo)</strong>
+      <span>Click ô trống để chọn tọa độ; kéo chuột để chọn hướng.</span>
+      <label>Yaw (độ): <input id="navYaw" type="number" value="0" min="-180" max="180" step="5" style="width:80px;" oninput="drawLive()"></label>
+      <span id="navTarget">Chưa chọn điểm.</span>
+      <button class="btn" id="navSend" onclick="navPost('goal')">Gửi Goal</button>
+      <button class="btn" id="navPose" onclick="navPost('initialpose')">Đặt vị trí đầu</button>
+      <button class="btn-clear" id="navCancel" onclick="navPost('cancel')">Hủy Goal web</button>
+      <span id="navStatus" role="status">Chờ trạng thái Nav2</span>
+    </div>
+    <div class="control-bar" style="margin-top:10px;">
+      <strong style="color:#f9e2af;">Định vị lại (AMCL hỗ trợ)</strong>
+      <button class="btn" style="background:#89b4fa;" id="amclSearch" onclick="amclPost('search')">Tự động tìm vị trí</button>
+      <button class="btn" id="amclApply" onclick="amclPost('apply')" disabled>Áp dụng vị trí đề xuất</button>
+      <button id="amclExport" onclick="amclPost('export')">Tạo ảnh AMCL</button>
+      <button id="amclDiscard" onclick="amclCandidate=null;drawLive();amclButtons()" disabled>Bỏ đề xuất</button>
+      <span id="amclStatus" role="status">Chỉ dùng khi mất định vị. Xe đứng yên, hủy goal trước.</span>
+      <small>AMCL không điều khiển xe và không phát TF. Mũi tên tím là vị trí đề xuất. Chỉ xác nhận khi đúng thực tế. Tạo ảnh chỉ khi map và định vị đang đúng.</small>
+    </div>
+
+    <small style="color:#f9e2af;">Mapping hiện không có Collision Monitor. Chỉ thử trong Gazebo, không dùng trên xe thật. Không chạy keyboard_direct.py cùng lúc. Ngắt WASD và chờ xe đứng yên trước khi lưu hoặc đổi map.</small><br>
+    <small>Chỉ mô phỏng. Thoát keyboard và không gửi goal từ RViz đồng thời. Hủy goal không phải nút dừng khẩn cấp. Path là kế hoạch gần nhất, không phải xác nhận đường an toàn. LiDAR chưa bù chuyển động từng tia.</small>
   </div>
 
 <script>
@@ -418,6 +491,7 @@ HTML_PAGE = """<!DOCTYPE html>
   ];
 
   function switchTab(tabId, btn) {
+    if (tabId!=='tab_live' && (manualToken||manualArming)) stopManual();
     activeTab = tabId;
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -845,7 +919,7 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById('kpi_slam_diff').innerText =
         `${diffSlamEkf.toFixed(3)} m / ${diffSlamOdom.toFixed(3)} m`;
 
-      // --- 4. TAB CUSTOM ---
+      // --- 4. TAB ĐỒ THỊ TÙY CHỈNH ---
       customSeries.forEach(s => {
         const val = (tp[s.topic] && tp[s.topic][s.field] !== undefined) ? tp[s.topic][s.field] : 0;
         pushVal(s.data, val);
@@ -987,6 +1061,7 @@ HTML_PAGE = """<!DOCTYPE html>
     updateMapSaveButton();
     const status = document.getElementById('mapStatus');
     status.textContent = 'Đang chuyển chế độ. Không điều khiển xe...';
+    liveMap=null;liveImage=null;liveScene=null;navTarget=null;navView=null;amclCandidate=null;
     try {
       const res = await fetch('/api/mode', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -1003,6 +1078,278 @@ HTML_PAGE = """<!DOCTYPE html>
       updateMapSaveButton();
     }
   }
+
+
+  let liveMap = null, liveImage = null, liveScene = null, liveBusy = false;
+  let liveZoom = 1, liveLast = 0;
+  let navTarget=null, navView=null, navBusy=false, navState=null, navPollBusy=false;
+  let amclCandidate=null, amclBusy=false;
+  function amclButtons(){
+    const idle=navState&&navState.enabled&&!navState.can_cancel&&!manualToken&&!manualArming&&!navBusy;
+    document.getElementById('amclSearch').disabled=!(idle&&liveMap&&!amclBusy);
+    document.getElementById('amclExport').disabled=!(idle&&liveMap&&!amclBusy);
+    document.getElementById('amclApply').disabled=!(idle&&amclCandidate&&!amclBusy);
+    document.getElementById('amclDiscard').disabled=!amclCandidate||amclBusy;
+  }
+  async function amclPost(kind){
+    if(amclBusy)return;
+    let body={};
+    if(kind==='apply'){
+      if(!amclCandidate||!confirm('Vị trí và hướng mũi tên tím đúng với vị trí thực tế của AGV? Áp dụng cho SLAM?'))return;
+      body={token:amclCandidate.token,confirmed:true};
+    }else if(kind==='export'){
+      if(!confirm('Chỉ tạo ảnh tham chiếu nếu bản đồ và vị trí robot đang đúng. Xác nhận?'))return;
+      body={confirmed:true};
+    }else{
+      if(!confirm('Xe đứng yên, đã hủy goal và đóng teleop? AMCL tìm vị trí nhưng không tự di chuyển.'))return;
+      amclCandidate=null;
+    }
+    amclBusy=true;navButtons();
+    const status=document.getElementById('amclStatus');status.textContent=kind==='search'?'AMCL đang tìm vị trí, không điều khiển xe...':'Đang xử lý...';
+    try{
+      const r=await fetch('/api/amcl/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.message||'AMCL thất bại');
+      if(kind==='search'){
+        amclCandidate=d;
+        status.textContent=d.message+' X='+d.x.toFixed(2)+' Y='+d.y.toFixed(2)+' Yaw='+(d.yaw*180/Math.PI).toFixed(1)+'°';
+      }else{if(kind==='apply')amclCandidate=null;status.textContent=d.message;}
+    }catch(e){status.textContent=e.message;if(kind==='apply')amclCandidate=null;}
+    finally{amclBusy=false;drawLive();navButtons();}
+  }
+  function navButtons(){
+    const valid=!!(navTarget&&liveMap&&navTarget.rev===liveMap.rev&&liveScene&&liveScene.robot&&liveScene.scan&&performance.now()-liveLast<2000);
+    const idle=navState&&navState.enabled&&!navState.can_cancel&&!manualToken&&!manualArming;
+    document.getElementById('navSend').disabled=!(valid&&idle&&!navBusy&&!amclBusy&&!amclCandidate);
+    document.getElementById('navPose').disabled=!(valid&&idle&&!navBusy&&!amclBusy);
+    document.getElementById('navCancel').disabled=!(navState&&navState.can_cancel&&!navBusy);
+    amclButtons();
+    document.getElementById('navTarget').textContent=valid?'X: '+navTarget.x.toFixed(2)+' Y: '+navTarget.y.toFixed(2):'Chưa chọn điểm hoặc map đã đổi.';
+  }
+  async function pollNav(){
+    if(activeTab!=='tab_live'||navPollBusy||navBusy)return;
+    navPollBusy=true;
+    try{
+      const r=await fetch('/api/nav/status',{cache:'no-store',signal:AbortSignal.timeout(2500)});
+      if(!r.ok)throw new Error('API không phản hồi');
+      navState=await r.json();
+      document.getElementById('navStatus').textContent=navState.message+(navState.distance!==null&&navState.can_cancel?' | Còn '+navState.distance.toFixed(2)+' m':'');
+    }catch(e){navState=null;document.getElementById('navStatus').textContent='Mất trạng thái: '+e.message;}
+    finally{navPollBusy=false;navButtons();}
+  }
+  async function navPost(kind){
+    if(navBusy||amclBusy||(kind==='goal'&&amclCandidate))return;
+    let body={};
+    if(kind!=='cancel'){
+      if(!navTarget||!liveMap||navTarget.rev!==liveMap.rev)return;
+      const degrees=Number(document.getElementById('navYaw').value);
+      if(!Number.isFinite(degrees)||Math.abs(degrees)>180)return alert('Yaw từ -180 đến 180 độ.');
+      const text=kind==='goal'?'Xác nhận vị trí AGV và LiDAR khớp map, xe đứng yên, đã đóng keyboard/RViz teleop. Gửi goal?':'Đặt lại vị trí AGV trên map? Xe phải đứng yên; kiểm tra lại định vị sau khi đặt.';
+      if(!confirm(text))return;
+      body={...navTarget,yaw:degrees*Math.PI/180,confirmed:true};
+    }
+    navBusy=true;navButtons();
+    try{
+      const r=await fetch('/api/nav/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const d=await r.json();
+      document.getElementById('navStatus').textContent=d.message;
+      if(!r.ok||!d.ok)alert(d.message||'Yêu cầu thất bại');
+      if(kind==='initialpose'&&d.ok){navTarget=null;drawLive();alert(d.message);}
+    }catch(e){alert('Không xác nhận được yêu cầu: '+e.message+'; kiểm tra trạng thái trước khi thử lại.');}
+    finally{navBusy=false;pollNav();}
+  }
+  let poseDrag=null;
+  const liveCanvas=document.getElementById('liveCanvas');
+  function mapPoint(e,v,m){
+    const rect=liveCanvas.getBoundingClientRect();
+    const cx=((e.clientX-rect.left)*v.width/rect.width-v.ox)/v.scale;
+    const cy=m.height-((e.clientY-rect.top)*v.height/rect.height-v.oy)/v.scale;
+    const co=Math.cos(m.yaw),si=Math.sin(m.yaw);
+    return {cx,cy,x:m.x+m.resolution*(co*cx-si*cy),y:m.y+m.resolution*(si*cx+co*cy),rev:m.rev};
+  }
+  liveCanvas.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!navView||!liveMap||navView.rev!==liveMap.rev||performance.now()-liveLast>2000||manualToken)return;
+    const v={...navView,width:liveCanvas.width,height:liveCanvas.height},m=liveMap,p=mapPoint(e,v,m);
+    if(p.cx<0||p.cy<0||p.cx>=m.width||p.cy>=m.height)return;
+    if(atob(m.cells).charCodeAt(Math.floor(p.cy)*m.width+Math.floor(p.cx))>20){alert('Hãy chọn ô trống.');return;}
+    document.getElementById('liveFollow').checked=false;
+    navTarget={x:p.x,y:p.y,rev:p.rev};
+    poseDrag={id:e.pointerId,v,m,p,startX:e.clientX,startY:e.clientY};
+    liveCanvas.setPointerCapture(e.pointerId);drawLive();
+  });
+  function dragHeading(e){
+    if(!poseDrag||poseDrag.id!==e.pointerId)return;
+    if(!liveMap||liveMap.rev!==poseDrag.m.rev){poseDrag=null;navTarget=null;drawLive();return;}
+    if(Math.hypot(e.clientX-poseDrag.startX,e.clientY-poseDrag.startY)<4)return;
+    const q=mapPoint(e,poseDrag.v,poseDrag.m),p=poseDrag.p;
+    document.getElementById('navYaw').value=(Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI).toFixed(1);
+    drawLive();
+  }
+  liveCanvas.addEventListener('pointermove',dragHeading);
+  liveCanvas.addEventListener('pointerup',e=>{dragHeading(e);poseDrag=null;});
+  liveCanvas.addEventListener('pointercancel',()=>{poseDrag=null;});
+
+  let manualToken=null,manualSeq=0,manualKey='',manualBusy=false,manualEpoch=0,manualArming=false;
+  const manualStatus=document.getElementById('manualStatus');
+  const manualButtons=Array.from(document.querySelectorAll('[data-manual-key]'));
+  let manualPointer=null;
+  function manualUI(){
+    document.getElementById('manualArm').disabled=!!manualToken||manualArming;
+    document.getElementById('manualStop').disabled=!manualToken&&!manualArming;
+    document.getElementById('manualPadStop').disabled=!manualToken&&!manualArming;
+    manualButtons.forEach(b=>{
+      b.disabled=!manualToken||manualArming;
+      b.classList.toggle('manual-pressed',!!manualToken&&manualKey===b.dataset.manualKey);
+    });
+  }
+  async function manualRequest(kind,body){
+    const r=await fetch('/api/manual/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(kind==='start'?8000:1000)});
+    const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.message||'Lỗi điều khiển tay');return d;
+  }
+  async function armManual(){
+    if(manualToken||manualArming||activeTab!=='tab_live')return;
+    // Cảnh báo mô phỏng đã hiển thị ngay trên bảng WASD; không dùng hộp thoại gây mất focus.
+    manualStatus.textContent='Đang bật WASD...';
+    const epoch=++manualEpoch;manualArming=true;manualUI();
+    try{
+      const d=await manualRequest('start',{});
+      if(epoch!==manualEpoch||document.hidden||activeTab!=='tab_live'){await manualRequest('stop',{token:d.token});return;}
+      // Xác nhận heartbeat trung tính trước khi cho phép bất kỳ lệnh di chuyển nào.
+      try{await manualRequest('command',{token:d.token,seq:1,key:''});}
+      catch(e){await manualRequest('stop',{token:d.token}).catch(()=>{});throw e;}
+      if(epoch!==manualEpoch||document.hidden||activeTab!=='tab_live'||!document.hasFocus()){
+        await manualRequest('stop',{token:d.token}).catch(()=>{});
+        manualStatus.textContent='Đã ngắt: cửa sổ không còn focus hoặc đã đổi tab.';return;
+      }
+      manualToken=d.token;manualKey='';manualSeq=1;manualStatus.textContent=d.message;manualUI();
+    }catch(e){manualStatus.textContent=e.message;}
+    finally{manualArming=false;manualUI();}
+  }
+  function stopManual(message='Đã yêu cầu ngắt điều khiển tay.'){
+    ++manualEpoch;
+    const token=manualToken;manualToken=null;manualKey='';manualPointer=null;manualUI();
+    manualStatus.textContent=message;
+    if(token)manualRequest('stop',{token}).catch(()=>{if(!manualToken)manualStatus.textContent=message+' | Mất phản hồi dừng; watchdog sẽ ngắt. Kiểm tra xe.';});
+  }
+  async function manualPulse(){
+    if(!manualToken||manualBusy)return;
+    if(document.hidden||!document.hasFocus()||activeTab!=='tab_live'){stopManual('Đã ngắt: cửa sổ mất focus hoặc đổi tab.');return;}
+    const token=manualToken;manualBusy=true;
+    try{await manualRequest('command',{token,seq:++manualSeq,key:manualKey});}
+    catch(e){if(token===manualToken)stopManual('Ngắt: '+e.message);}
+    finally{manualBusy=false;}
+  }
+  window.addEventListener('keydown',e=>{
+    if(!manualToken)return;
+    if(e.code==='Space'){e.preventDefault();stopManual();return;}
+    if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))return;
+    const key=({KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d'})[e.code];if(!key)return;
+    e.preventDefault();if(e.repeat||manualPointer)return;manualKey=key;manualUI();manualPulse();
+  });
+  window.addEventListener('keyup',e=>{
+    const key=({KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d'})[e.code];
+    if(manualToken&&!manualPointer&&key===manualKey){manualKey='';manualUI();manualPulse();}
+  });
+  function releaseManualPointer(e){
+    if(!manualPointer||manualPointer.id!==e.pointerId)return;
+    const b=manualPointer.button;
+    manualPointer=null;manualKey='';manualUI();manualPulse();
+    if(b.hasPointerCapture(e.pointerId))b.releasePointerCapture(e.pointerId);
+  }
+  manualButtons.forEach(b=>{
+    b.addEventListener('pointerdown',e=>{
+      if(!manualToken||manualArming||manualPointer||manualKey||!e.isPrimary||e.button!==0)return;
+      e.preventDefault();
+      try{b.setPointerCapture(e.pointerId);}catch(err){return;}
+      manualPointer={id:e.pointerId,button:b};
+      manualKey=b.dataset.manualKey;manualUI();manualPulse();
+    });
+    b.addEventListener('pointermove',e=>{
+      if(!manualPointer||manualPointer.id!==e.pointerId)return;
+      const r=b.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom||e.buttons===0)releaseManualPointer(e);
+    });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(type=>b.addEventListener(type,releaseManualPointer));
+    b.addEventListener('contextmenu',e=>e.preventDefault());
+  });
+  window.addEventListener('blur',()=>{if(manualToken||manualArming)stopManual('Đã ngắt: cửa sổ mất focus.');});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(manualToken||manualArming))stopManual();});
+  window.addEventListener('pagehide',()=>{if(manualToken||manualArming)stopManual();});
+  setInterval(manualPulse,100);
+  setInterval(pollNav,700);
+  function installLiveMap(m) {
+    const raw = atob(m.cells);
+    if (raw.length !== m.width*m.height) throw new Error('Kích thước map không hợp lệ');
+    const image = document.createElement('canvas');
+    image.width=m.width; image.height=m.height;
+    const ctx=image.getContext('2d'), pixels=ctx.createImageData(m.width,m.height);
+    for(let y=0;y<m.height;y++) for(let x=0;x<m.width;x++) {
+      const v=raw.charCodeAt(y*m.width+x);
+      const i=4*((m.height-1-y)*m.width+x);
+      const c=v===255?145:Math.round(250*(1-Math.min(v,100)/100));
+      pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=c; pixels.data[i+3]=255;
+    }
+    ctx.putImageData(pixels,0,0); liveImage=image; liveMap=m; if(navTarget&&navTarget.rev!==m.rev)navTarget=null;
+  }
+  async function refreshLive() {
+    if(activeTab!=='tab_live'||liveBusy) return;
+    liveBusy=true;
+    try {
+      const res=await fetch('/api/live-map?rev='+encodeURIComponent(liveMap?liveMap.rev:-1), {cache:'no-store', signal:AbortSignal.timeout(3500)});
+      if(!res.ok) throw new Error('API map không phản hồi');
+      const data=await res.json();
+      if(!data.ok) {liveMap=null;liveImage=null;liveScene=null;document.getElementById('liveStatus').textContent=data.message;}
+      else {
+        if(data.map) installLiveMap(data.map);
+        liveScene=data.scene;
+        document.getElementById('liveStatus').textContent=data.message;
+      }
+      liveLast=performance.now(); drawLive();
+    } catch(e) {
+      liveMap=null;liveImage=null;liveScene=null;
+      document.getElementById('liveStatus').textContent='Mất dữ liệu map: '+e.message; drawLive();
+    } finally {liveBusy=false;}
+  }
+  function drawLive() {
+    if(activeTab!=='tab_live') return;
+    const cv=document.getElementById('liveCanvas');
+    const W=cv.clientWidth,H=cv.clientHeight;
+    if(!W||!H) return;
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+    const c=cv.getContext('2d'); c.fillStyle='#181825';c.fillRect(0,0,W,H); navView=null;
+    if(!liveMap||!liveImage||performance.now()-liveLast>5000){
+      document.getElementById('liveInfo').textContent='Chờ bản đồ mới';
+      c.fillStyle='#a6adc8';c.font='14px sans-serif';c.fillText('Chờ bản đồ /map...',20,30);navButtons();return;
+    }
+    const m=liveMap,scene=liveScene||{},r=m.resolution;
+    const scale=Math.min((W-24)/m.width,(H-24)/m.height)*liveZoom;
+    const co=Math.cos(m.yaw),si=Math.sin(m.yaw);
+    function cell(p){const dx=p.x-m.x,dy=p.y-m.y;return [(co*dx+si*dy)/r,m.height-(-si*dx+co*dy)/r];}
+    let ox=(W-m.width*scale)/2,oy=(H-m.height*scale)/2;
+    if(document.getElementById('liveFollow').checked&&scene.robot){const p=cell(scene.robot);ox=W/2-p[0]*scale;oy=H/2-p[1]*scale;}
+    navView={ox,oy,scale,rev:m.rev};
+    function pt(p){const a=cell(p);return [ox+a[0]*scale,oy+a[1]*scale];}
+    c.imageSmoothingEnabled=false;c.drawImage(liveImage,ox,oy,m.width*scale,m.height*scale);
+    if(document.getElementById('livePath').checked&&scene.path&&scene.path.length){
+      c.strokeStyle='#16a34a';c.lineWidth=2.5;c.beginPath();scene.path.forEach((p,i)=>{const a=pt(p);if(i)c.lineTo(...a);else c.moveTo(...a);});c.stroke();
+    }
+    if(document.getElementById('liveScan').checked&&scene.scan){c.fillStyle='#ef4444';scene.scan.forEach(p=>{const a=pt(p);c.fillRect(a[0]-1.5,a[1]-1.5,3,3);});}
+    if(document.getElementById('liveRobot').checked&&scene.robot){
+      const p=pt(scene.robot);c.save();c.translate(...p);c.rotate(-(scene.robot.yaw-m.yaw));
+      c.fillStyle='#2563eb';c.strokeStyle='white';c.lineWidth=1.5;c.beginPath();c.moveTo(11,0);c.lineTo(-8,-7);c.lineTo(-5,0);c.lineTo(-8,7);c.closePath();c.fill();c.stroke();c.restore();
+    }
+    if(amclCandidate){
+      const p=pt(amclCandidate);c.save();c.translate(...p);c.rotate(-(amclCandidate.yaw-m.yaw));
+      c.fillStyle='#cba6f7';c.strokeStyle='#11111b';c.lineWidth=2;c.beginPath();c.moveTo(15,0);c.lineTo(-10,-8);c.lineTo(-10,8);c.closePath();c.fill();c.stroke();c.restore();
+    }
+    if(navTarget&&navTarget.rev===m.rev){
+      const p=pt(navTarget),yaw=Number(document.getElementById('navYaw').value)*Math.PI/180;
+      c.save();c.translate(...p);c.rotate(-(yaw-m.yaw));c.strokeStyle='#f9e2af';c.lineWidth=2;c.beginPath();c.arc(0,0,6,0,2*Math.PI);c.moveTo(0,0);c.lineTo(20,0);c.lineTo(14,-5);c.moveTo(20,0);c.lineTo(14,5);c.stroke();c.restore();
+    }
+    navButtons();
+    document.getElementById('liveInfo').textContent=m.width+' × '+m.height+' | '+r.toFixed(3)+' m/cell'+(scene.robot?' | X: '+scene.robot.x.toFixed(2)+' Y: '+scene.robot.y.toFixed(2)+' Yaw: '+(scene.robot.yaw*180/Math.PI).toFixed(1)+'°':' | TF chưa sẵn sàng');
+  }
+  setInterval(refreshLive, 500);
+  window.addEventListener('resize',drawLive);
 
   refreshTopics();
   setInterval(refreshTopics, 3000);
@@ -1032,6 +1379,7 @@ class WebTelemetryNode(Node):
         self.operation_lock = threading.Lock()
         self.map_manager = MapManager(self, self.operation_lock)
         self.control_manager = AGVControlManager(self, self.map_manager, self.operation_lock)
+        self.amcl_helper = AMCLHelper(self)
         self.subscribed_topics = {}
         self.subscribed_paths = {}
         self.topic_values = {}
@@ -1054,10 +1402,123 @@ class WebTelemetryNode(Node):
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
+        self.live_lock = threading.Lock()
+        self.live_epoch = 0
+        self.live_revision = 0
+        self.live_scene_at = 0.0
+        self.reset_live_view()
+        map_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                             durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.live_map_sub = self.create_subscription(OccupancyGrid, '/map', self.live_map_cb, map_qos)
+        self.live_scan_sub = self.create_subscription(LaserScan, '/scan', self.live_scan_cb, qos_profile_sensor_data)
+        self.create_timer(0.2, self.update_live_scene)
         self.create_timer(0.05, self.update_loop)
         self.create_timer(1.0, self.calc_frequencies)
         self.create_timer(2.0, self.discover_topics)
         self.discover_topics()
+
+    def reset_live_view(self):
+        with self.live_lock:
+            self.live_epoch += 1
+            self.live_map = None
+            self.live_scan_msg = None
+            self.live_plan = None
+            self.live_scene = {}
+            self.live_pose_stamp = None
+            self.live_pose_at = 0.0
+
+    def live_map_cb(self, msg):
+        w, h = int(msg.info.width), int(msg.info.height)
+        if msg.header.frame_id != 'map' or not (0 < w <= 4096 and 0 < h <= 4096 and w*h <= 4000000) or len(msg.data) != w*h or not math.isfinite(msg.info.resolution) or msg.info.resolution <= 0:
+            with self.live_lock:
+                self.live_map = None
+            return
+        with self.live_lock:
+            epoch = self.live_epoch
+        origin = msg.info.origin
+        cells = base64.b64encode(bytes(v & 255 for v in msg.data)).decode('ascii')
+        data = dict(width=w,height=h,resolution=float(msg.info.resolution),x=origin.position.x,y=origin.position.y,yaw=math.radians(quat_to_yaw_deg(origin.orientation)),cells=cells)
+        if not all(math.isfinite(data[k]) for k in ('x','y','yaw')):
+            return
+        with self.live_lock:
+            if epoch != self.live_epoch:
+                return
+            if self.live_map is not None and all(self.live_map[k] == v for k,v in data.items()):
+                return
+            self.live_revision += 1
+            data['rev'] = self.live_revision
+            self.live_map = data
+
+    def live_scan_cb(self, msg):
+        with self.live_lock:
+            self.live_scan_msg = (time.monotonic(),msg)
+
+    def update_live_scene(self):
+        now = time.monotonic()
+        if not self.get_publishers_info_by_topic('/map'):
+            with self.live_lock:
+                had_map = self.live_map is not None
+            if had_map:
+                self.reset_live_view()
+            return
+        with self.live_lock:
+            epoch = self.live_epoch
+            scan = self.live_scan_msg
+            plan = self.live_plan
+            have_map = self.live_map is not None
+        if not have_map or self.control_manager.busy:
+            return
+        robot = None
+        try:
+            t = self.tf_buffer.lookup_transform('map','base_footprint',rclpy.time.Time())
+            stamp = (t.header.stamp.sec,t.header.stamp.nanosec)
+            if stamp != self.live_pose_stamp:
+                self.live_pose_stamp = stamp
+                self.live_pose_at = now
+            if now-self.live_pose_at < 1.0:
+                robot = dict(x=t.transform.translation.x,y=t.transform.translation.y,yaw=math.radians(quat_to_yaw_deg(t.transform.rotation)))
+                if not all(math.isfinite(v) for v in robot.values()): robot = None
+        except Exception:
+            pass
+        points = None
+        if scan and now-scan[0] < 0.7 and robot is not None:
+            msg = scan[1]
+            try:
+                if not msg.header.frame_id or (msg.header.stamp.sec == 0 and msg.header.stamp.nanosec == 0):
+                    raise ValueError('Invalid scan timestamp/frame')
+                t = self.tf_buffer.lookup_transform('map',msg.header.frame_id,rclpy.time.Time.from_msg(msg.header.stamp))
+                q=t.transform.rotation; tr=t.transform.translation
+                # Xoay các điểm quét phẳng bằng quaternion đầy đủ của cảm biến, sau đó tịnh tiến.
+                xx=1-2*(q.y*q.y+q.z*q.z); xy=2*(q.x*q.y-q.z*q.w)
+                yx=2*(q.x*q.y+q.z*q.w); yy=1-2*(q.x*q.x+q.z*q.z)
+                points=[]
+                step=max(1,math.ceil(len(msg.ranges)/720))
+                for i in range(0,len(msg.ranges),step):
+                    d=msg.ranges[i]
+                    if not math.isfinite(d) or d < msg.range_min or d > msg.range_max: continue
+                    a=msg.angle_min+i*msg.angle_increment
+                    x=d*math.cos(a); y=d*math.sin(a)
+                    px=tr.x+xx*x+xy*y; py=tr.y+yx*x+yy*y
+                    if math.isfinite(px) and math.isfinite(py): points.append(dict(x=px,y=py))
+            except Exception:
+                points=None
+        path = plan[1] if plan and now-plan[0]<5.0 and robot is not None else []
+        scene=dict(robot=robot,scan=points,path=path)
+        with self.live_lock:
+            if epoch==self.live_epoch:
+                self.live_scene=scene
+                self.live_scene_at=now
+
+    def live_payload(self, revision):
+        with self.live_lock:
+            if self.control_manager.busy or self.live_map is None:
+                return dict(ok=False,message='Đang chuyển chế độ hoặc chờ /map mới.')
+            m=self.live_map
+            scene=self.live_scene if time.monotonic()-self.live_scene_at < 1.5 else {}
+            status=('TF: OK' if scene.get('robot') is not None else 'TF: chưa có hoặc quá hạn')
+            status+=' | '+('LiDAR: '+str(len(scene['scan']))+' điểm' if scene.get('scan') is not None else 'LiDAR: chưa có TF/dữ liệu mới')
+            status+=' | '+('Path gần nhất: '+str(len(scene['path']))+' điểm' if scene.get('path') else 'Chưa có path mới')
+            return dict(ok=True,map=None if str(m['rev'])==revision else m,scene=scene,message=status)
 
     def discover_topics(self):
         for name, types in self.get_topic_names_and_types():
@@ -1140,6 +1601,11 @@ class WebTelemetryNode(Node):
             d['cov_yaw'] = float(msg.pose.covariance[35])
 
     def plan_cb(self, msg, topic_name='/plan'):
+        if topic_name == '/plan' and msg.header.frame_id == 'map':
+            with self.live_lock:
+                step_live = max(1, math.ceil(len(msg.poses)/2000))
+                path = [{'x': p.pose.position.x, 'y': p.pose.position.y} for p in msg.poses[::step_live] if math.isfinite(p.pose.position.x) and math.isfinite(p.pose.position.y)]
+                self.live_plan = (time.monotonic(), path)
         step = max(1, len(msg.poses) // 60)
         self.plans[topic_name] = [{'x': p.pose.position.x, 'y': p.pose.position.y} for p in msg.poses[::step]]
         if len(msg.poses) > 3:
@@ -1224,10 +1690,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self._send_bytes('application/json; charset=utf-8', json.dumps(payload, ensure_ascii=False).encode('utf-8'), status)
 
     def do_POST(self):
-        if self.path not in ('/api/map/save', '/api/mode'):
+        if self.path not in ('/api/map/save', '/api/mode', '/api/nav/goal', '/api/nav/initialpose', '/api/nav/cancel', '/api/manual/start', '/api/manual/command', '/api/manual/stop', '/api/amcl/search', '/api/amcl/apply', '/api/amcl/export'):
             self._send_json({'ok': False, 'message': 'API không tồn tại.'}, 404)
             return
-        # Block cross-origin browser requests. This is not authentication.
+        # Chặn yêu cầu khác nguồn từ trình duyệt. Đây không phải cơ chế xác thực.
         origin = self.headers.get('Origin')
         if origin != 'http://' + self.headers.get('Host', ''):
             self._send_json({'ok': False, 'message': 'Yêu cầu không cùng nguồn.'}, 403)
@@ -1242,7 +1708,29 @@ class DashboardHandler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(size))
             if not isinstance(body, dict):
                 raise ValueError('Dữ liệu không hợp lệ.')
-            if self.path == '/api/map/save':
+            if self.path.startswith(('/api/nav/', '/api/manual/', '/api/amcl/')):
+                if self.client_address[0] != '127.0.0.1' or self.headers.get('Host') not in ('localhost:8080','127.0.0.1:8080'):
+                    self._send_json({'ok':False,'message':'Điều khiển V6 chỉ cho phép localhost.'},403)
+                    return
+                if self.path == '/api/amcl/search':
+                    self._send_json(ros_node.amcl_helper.search())
+                elif self.path == '/api/amcl/apply':
+                    self._send_json(ros_node.amcl_helper.apply(body))
+                elif self.path == '/api/amcl/export':
+                    if body.get('confirmed') is not True:
+                        raise ValueError('Cần xác nhận bản đồ và vị trí đang đúng.')
+                    self._send_json(ros_node.amcl_helper.save_reference())
+                elif self.path == '/api/manual/start':
+                    self._send_json(ros_node.control_manager.manual_start())
+                elif self.path == '/api/manual/command':
+                    self._send_json(ros_node.control_manager.manual_command(body))
+                elif self.path == '/api/manual/stop':
+                    self._send_json(ros_node.control_manager.manual_stop(body))
+                elif self.path == '/api/nav/cancel':
+                    self._send_json(ros_node.control_manager.cancel_nav())
+                else:
+                    self._send_json(ros_node.control_manager.send_nav(body, initial=self.path == '/api/nav/initialpose'))
+            elif self.path == '/api/map/save':
                 self._send_json(ros_node.map_manager.save_pose_graph(body.get('name')))
             else:
                 self._send_json(ros_node.control_manager.switch_mode(body.get('mode'), body.get('name')))
@@ -1257,7 +1745,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_json({'ok': False, 'message': 'Lỗi xử lý map/chế độ trên máy ROS2.'}, 500)
 
     def do_GET(self):
-        if self.path == '/api/maps':
+        parsed = urlsplit(self.path)
+        if parsed.path == '/api/live-map':
+            rev = parse_qs(parsed.query).get('rev', ['-1'])[0]
+            self._send_json(ros_node.live_payload(rev))
+        elif parsed.path == '/api/manual/status':
+            self._send_json(ros_node.control_manager.manual_status())
+        elif parsed.path == '/api/nav/status':
+            self._send_json(ros_node.control_manager.nav_status())
+        elif self.path == '/api/maps':
             try:
                 payload = ros_node.map_manager.list_saved_maps()
                 payload['manager'] = ros_node.control_manager.status()
@@ -1314,6 +1810,7 @@ def main():
     finally:
         server.shutdown()
         server.server_close()
+        ros_node.amcl_helper.close()
         ros_node.control_manager.close()
         ros_node.destroy_node()
         if rclpy.ok():

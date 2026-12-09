@@ -30,6 +30,7 @@ install(
   FILES
     scripts/map_manager.py
     scripts/agv_control_manager.py
+    scripts/amcl_helper.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
